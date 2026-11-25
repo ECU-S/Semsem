@@ -4,19 +4,21 @@ from robot_api import Robot, RobotError
 from msg_log import MsgLog
 
 class RealRobot(Robot):
-    MOVES = {"walk", "turn"}
+    MOVES = {"walk", "follow", "turn"}
 
     def __init__(self, host="127.0.0.1", port=5000, reply_timeout=2.0,
-                 move_timeout=10.0, retry_delay=1.0, log=None):
+                 move_timeout=10.0, retry_delay=1.0, min_battery_v=6.4, log=None):
         self.host, self.port = host, port
-        self.reply_timeout = reply_timeout     # scan / ping / stop / reset
-        self.move_timeout = move_timeout       # walk / turn (they take real time)
+        self.reply_timeout = reply_timeout     # scan / line / ping / stop / reset
+        self.move_timeout = move_timeout       # walk / follow / turn (they take real time)
         self.retry_delay = retry_delay         # pause between reconnect attempts
+        self.min_battery_v = min_battery_v     # refuse moves below this (2S pack, no BMS)
         self.log = log or MsgLog()
         self._ids = itertools.count(1)
         self._conn = None
         self._buf = b""
         self._safe = False                     # unsafe until connected AND ping answered
+        self._battery_v = None                 # last voltage seen in any reply
         self._closing = False
         self._lock = threading.RLock()         # one conversation with the robot at a time
 
@@ -93,8 +95,9 @@ class RealRobot(Robot):
                 raise RobotError("TIMEOUT", f"no reply to {cmd} (id {msg['id']})")
             except (ConnectionError, OSError, ValueError):
                 raise RobotError("LINK_DOWN", "connection lost")
+            if "battery_v" in reply:
+                self._battery_v = reply["battery_v"]
             if not reply.get("ok", False):
-                # protocol v1 uses "error"; accept "err" too just in case
                 raise RobotError(reply.get("error", reply.get("err", "UNKNOWN")),
                                  reply.get("msg", ""))
             return reply
@@ -115,8 +118,12 @@ class RealRobot(Robot):
         self._drop_conn()                          # connect loop will redial
 
     def _request(self, cmd, timeout=None, **args):
-        if cmd in self.MOVES and not self._safe:
-            raise RobotError("UNSAFE", "link not healthy; move refused")
+        if cmd in self.MOVES:
+            if not self._safe:
+                raise RobotError("UNSAFE", "link not healthy; move refused")
+            if self._battery_v is not None and self._battery_v < self.min_battery_v:
+                raise RobotError("LOW_BATTERY",
+                                 f"battery {self._battery_v} V < {self.min_battery_v} V; move refused")
         try:
             return self._raw_request(cmd, timeout, **args)
         except RobotError as e:
@@ -125,15 +132,13 @@ class RealRobot(Robot):
             raise
 
     # ---------- the Robot interface ----------
-    def scan(self):
-        r = self._request("scan")
-        r["dist_cm"] = [r.get("left"), r.get("front"), r.get("right")]   # None = out of range
-        return r
-
-    def walk(self, steps): return self._request("walk", timeout=self.move_timeout, n=steps)
-    def turn(self, deg):   return self._request("turn", timeout=self.move_timeout, deg=deg)
-    def stop(self):        return self._request("stop")
-    def reset(self):       return self._request("reset")
+    def scan(self):          return self._request("scan")
+    def line(self):          return self._request("line")
+    def walk(self, steps):   return self._request("walk", timeout=self.move_timeout, n=steps)
+    def follow(self, steps): return self._request("follow", timeout=self.move_timeout, n=steps)
+    def turn(self, deg):     return self._request("turn", timeout=self.move_timeout, deg=deg)
+    def stop(self):          return self._request("stop")
+    def reset(self):         return self._request("reset")
 
     def close(self):
         self._closing = True
