@@ -1,1 +1,336 @@
+import math
+import json
+from dataclasses import dataclass
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
 
+
+@dataclass
+class GridConfig:
+    CELL_SIZE_CM: float = 10.0
+    STEP_CM: float = 2.0
+    START_X: float = 20.0
+    START_Y: float = 20.0
+    START_YAW: float = 0.0
+    YAW_DIRECTION: str = "CCW"
+    YAW_OFFSET: float = 0.0
+    GRID_ORIGIN_X: int = 0
+    GRID_ORIGIN_Y: int = 0
+    MIN_RANGE_CM: float = 2.0
+    MAX_RANGE_CM: float = 200.0
+
+    def validate(self):
+        if self.CELL_SIZE_CM <= 0 or self.STEP_CM <= 0:
+            raise ValueError("Cell size and step size must be positive")
+        if self.YAW_DIRECTION not in ("CCW", "CW"):
+            raise ValueError("Invalid yaw direction")
+
+
+def world_to_grid_cell(x, y, config: GridConfig):
+    def to_cell(val, origin):
+        cell = val / config.CELL_SIZE_CM
+        nearest = round(cell)
+        if abs(cell - nearest) < 1e-9:
+            cell = nearest
+        return math.floor(cell) + origin
+
+    return to_cell(x, config.GRID_ORIGIN_X), to_cell(y, config.GRID_ORIGIN_Y)
+
+
+class PositionTracker:
+    def __init__(self, config=None):
+        self.config = config or GridConfig()
+        self.config.validate()
+        self.reset()
+
+    @staticmethod
+    def wrap_angle(angle):
+        return (angle + 180.0) % 360.0 - 180.0
+
+    def convert_yaw(self, yaw):
+        if self.config.YAW_DIRECTION == "CW":
+            yaw = -yaw
+        return self.wrap_angle(yaw + self.config.YAW_OFFSET)
+
+    def world_to_grid(self, x=None, y=None):
+        return world_to_grid_cell(
+            self.x if x is None else x,
+            self.y if y is None else y,
+            self.config,
+        )
+
+    def update(self, reply, direction=1, expected_id=None):
+        if not isinstance(reply, dict) or reply.get("ok") is not True:
+            raise ValueError("Invalid or failed reply")
+        if expected_id is not None and reply.get("id") != expected_id:
+            raise ValueError("Response ID mismatch")
+        if "yaw" not in reply or "steps" not in reply:
+            raise ValueError("Missing yaw or steps")
+        if isinstance(reply["steps"], bool):
+            raise ValueError("Steps must be an integer")
+
+        raw_yaw = float(reply["yaw"])
+        steps = float(reply["steps"])
+        if not (math.isfinite(raw_yaw) and math.isfinite(steps) and steps.is_integer() and steps >= 0):
+            raise ValueError("Invalid yaw or steps value")
+        if direction not in (-1, 1):
+            raise ValueError("Direction must be 1 or -1")
+
+        current_steps = int(steps)
+        if current_steps < self.last_steps:
+            raise ValueError("Steps counter decreased")
+
+        movement_steps = current_steps - self.last_steps
+        new_yaw = self.convert_yaw(raw_yaw)
+
+        if movement_steps > 0:
+            avg_yaw = self.yaw + self.wrap_angle(new_yaw - self.yaw) / 2.0
+            dist = movement_steps * self.config.STEP_CM * direction
+            rad = math.radians(avg_yaw)
+            self.x += dist * math.cos(rad)
+            self.y += dist * math.sin(rad)
+
+        self.last_steps = current_steps
+        self.yaw = new_yaw
+        return self.get_position()
+
+    def update_json(self, json_line, direction=1, expected_id=None):
+        try:
+            reply = json.loads(json_line)
+        except (json.JSONDecodeError, TypeError):
+            raise ValueError("Invalid JSON response")
+        return self.update(reply, direction, expected_id)
+
+    def get_position(self):
+        gx, gy = self.world_to_grid()
+        return {
+            "x": self.x,
+            "y": self.y,
+            "yaw": self.yaw,
+            "grid_x": gx,
+            "grid_y": gy,
+        }
+
+    def reset(self, x=None, y=None, yaw=None, steps=0):
+        if isinstance(steps, bool) or not isinstance(steps, int) or steps < 0:
+            raise ValueError("Invalid steps value")
+        self.x = self.config.START_X if x is None else float(x)
+        self.y = self.config.START_Y if y is None else float(y)
+        init_yaw = self.config.START_YAW if yaw is None else float(yaw)
+        if not all(math.isfinite(v) for v in (self.x, self.y, init_yaw)):
+            raise ValueError("Invalid initial state")
+        self.yaw = self.convert_yaw(init_yaw)
+        self.last_steps = steps
+        return self.get_position()
+
+
+class MapUpdater:
+    def __init__(self, config=None, sensor_angles=None):
+        self.config = config or GridConfig()
+        self.config.validate()
+        self.sensor_angles = sensor_angles or {"front": 0.0, "left": 90.0, "right": -90.0}
+        self.grid = {}
+
+    def world_to_grid(self, x, y):
+        return world_to_grid_cell(x, y, self.config)
+
+    def _valid_reading(self, val):
+        if val is None or isinstance(val, bool):
+            return None
+        try:
+            d = float(val)
+        except (TypeError, ValueError):
+            return None
+        if not math.isfinite(d) or d < self.config.MIN_RANGE_CM or d > self.config.MAX_RANGE_CM:
+            return None
+        return d
+
+    def _ray_cells(self, x, y, angle_rad, dist):
+        step = max(self.config.CELL_SIZE_CM * 0.25, 0.5)
+        cells, seen = [], set()
+        cur = 0.0
+        while True:
+            px = x + cur * math.cos(angle_rad)
+            py = y + cur * math.sin(angle_rad)
+            c = self.world_to_grid(px, py)
+            if c not in seen:
+                seen.add(c)
+                cells.append(c)
+            if cur >= dist:
+                break
+            cur = min(cur + step, dist)
+        return cells
+
+    def update(self, pos, sensors):
+        rx, ry, ryaw = float(pos["x"]), float(pos["y"]), float(pos["yaw"])
+        self.grid[self.world_to_grid(rx, ry)] = 0
+
+        for name, rel_deg in self.sensor_angles.items():
+            dist = self._valid_reading(sensors.get(name))
+            if dist is None:
+                continue
+
+            ray = self._ray_cells(rx, ry, math.radians(ryaw + rel_deg), dist)
+            if not ray:
+                continue
+
+            for cell in ray[:-1]:
+                if self.grid.get(cell) != 1:
+                    self.grid[cell] = 0
+            self.grid[ray[-1]] = 1
+
+        return self.grid
+
+    def print_grid(self):
+        if not self.grid:
+            print("Empty grid")
+            return
+        min_x = min(x for x, _ in self.grid)
+        max_x = max(x for x, _ in self.grid)
+        min_y = min(y for _, y in self.grid)
+        max_y = max(y for _, y in self.grid)
+
+        symbols = {-1: "?", 0: ".", 1: "#"}
+        for y in range(max_y, min_y - 1, -1):
+            row = " ".join(symbols.get(self.grid.get((x, y), -1), "?") for x in range(min_x, max_x + 1))
+            print(f"y={y:2d} | {row}")
+
+
+class LiveGridView:
+    def __init__(self, config: GridConfig, title="Robot World Model (Live View)"):
+        self.config = config
+        self.title = title
+        self.trajectory = []
+        plt.ion()
+        self.fig, self.ax = plt.subplots(figsize=(7, 7))
+
+    def reset_trajectory(self):
+        self.trajectory.clear()
+
+    def update(self, grid: dict, pos: dict, goal=None, path=None, pause_sec=0.05):
+        gx, gy = int(pos["grid_x"]), int(pos["grid_y"])
+        self.trajectory.append((gx, gy))
+
+        xs = [c[0] for c in grid] + [gx]
+        ys = [c[1] for c in grid] + [gy]
+        if goal is not None:
+            xs.append(int(goal[0]))
+            ys.append(int(goal[1]))
+        if path:
+            xs.extend(int(px) for px, _ in path)
+            ys.extend(int(py) for _, py in path)
+
+        min_x, max_x = min(xs) - 1, max(xs) + 1
+        min_y, max_y = min(ys) - 1, max(ys) + 1
+
+        self.ax.clear()
+        self.ax.set_title(
+            f"{self.title} | Pos: ({pos['x']:.1f}, {pos['y']:.1f}) cm | Yaw: {pos['yaw']:.1f}°"
+        )
+        self.ax.set_xlabel(f"Grid X (Cell = {self.config.CELL_SIZE_CM} cm)")
+        self.ax.set_ylabel(f"Grid Y (Cell = {self.config.CELL_SIZE_CM} cm)")
+
+        colors = {-1: "#dcdcdc", 0: "#ffffff", 1: "#2b2b2b"}
+        for cy in range(min_y, max_y + 1):
+            for cx in range(min_x, max_x + 1):
+                state = grid.get((cx, cy), -1)
+                rect = Rectangle(
+                    (cx - 0.5, cy - 0.5),
+                    1.0,
+                    1.0,
+                    facecolor=colors.get(state, "#dcdcdc"),
+                    edgecolor="#bbbbbb",
+                    linewidth=0.5,
+                )
+                self.ax.add_patch(rect)
+
+        if len(self.trajectory) > 1:
+            tx, ty = zip(*self.trajectory)
+            self.ax.plot(tx, ty, linestyle="--", marker="o", markersize=3, color="#1f77b4", alpha=0.7, label="Trajectory")
+
+        if path:
+            px, py = zip(*path)
+            self.ax.plot(px, py, linestyle="-", marker="s", markersize=4, color="#2ca02c", linewidth=2, label="Planned Path")
+
+        if goal is not None:
+            self.ax.scatter([goal[0]], [goal[1]], marker="*", s=220, color="#ff7f0e", edgecolor="black", zorder=5, label="Goal")
+
+        rad = math.radians(pos["yaw"])
+        self.ax.scatter([gx], [gy], s=90, color="#d62728", zorder=6, label="Robot")
+        self.ax.arrow(
+            gx,
+            gy,
+            0.65 * math.cos(rad),
+            0.65 * math.sin(rad),
+            head_width=0.25,
+            head_length=0.2,
+            fc="#d62728",
+            ec="#d62728",
+            zorder=7,
+        )
+
+        self.ax.set_xlim(min_x - 0.5, max_x + 0.5)
+        self.ax.set_ylim(min_y - 0.5, max_y + 0.5)
+        self.ax.set_aspect("equal", adjustable="box")
+        self.ax.set_xticks(range(min_x, max_x + 1))
+        self.ax.set_yticks(range(min_y, max_y + 1))
+        self.ax.legend(loc="upper right", fontsize=8)
+
+        self.fig.canvas.draw()
+        self.fig.canvas.flush_events()
+        plt.pause(pause_sec)
+
+    def close(self):
+        plt.ioff()
+        plt.close(self.fig)
+
+
+class RobotSLAM:
+    def __init__(self, config=None, enable_live_view=False, sensor_angles=None):
+        self.config = config or GridConfig()
+        self.config.validate()
+        self.tracker = PositionTracker(self.config)
+        self.mapper = MapUpdater(self.config, sensor_angles=sensor_angles)
+        self.view = LiveGridView(self.config) if enable_live_view else None
+
+    def step(self, reply, sensors=None, direction=1, expected_id=None, goal=None, path=None, pause_sec=0.05):
+        pos = self.tracker.update(reply, direction=direction, expected_id=expected_id)
+        if sensors:
+            self.mapper.update(pos, sensors)
+        if self.view:
+            self.view.update(self.mapper.grid, pos, goal=goal, path=path, pause_sec=pause_sec)
+        return pos, self.mapper.grid
+
+    def reset(self, x=None, y=None, yaw=None, steps=0, clear_grid=False):
+        pos = self.tracker.reset(x=x, y=y, yaw=yaw, steps=steps)
+        if clear_grid:
+            self.mapper.grid.clear()
+        if self.view:
+            self.view.reset_trajectory()
+        return pos
+
+
+if __name__ == "__main__":
+    slam = RobotSLAM(enable_live_view=True)
+    goal_cell = (13, 16)
+    sample_path = [(2, 2), (5, 2), (8, 2), (13, 16)]
+
+    slam.step(
+        {"id": 1, "ok": True, "yaw": 0.0, "steps": 5, "battery_v": 8.2},
+        sensors={"front": 25.0, "left": 15.0, "right": None},
+        expected_id=1,
+        goal=goal_cell,
+        path=sample_path,
+        pause_sec=0.5,
+    )
+    slam.step(
+        {"id": 2, "ok": True, "yaw": 0.0, "steps": 10, "battery_v": 8.18},
+        sensors={"front": 30.0, "left": 15.0, "right": 20.0},
+        expected_id=2,
+        goal=goal_cell,
+        path=sample_path,
+        pause_sec=0.5,
+    )
+    slam.mapper.print_grid()
+    plt.ioff()
+    plt.show()
