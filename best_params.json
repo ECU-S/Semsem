@@ -1,0 +1,9 @@
+{
+  "gap_cost": 3.9999806832780465,
+  "unknown_cost": 14.999998578398657,
+  "dead_end_steps": 14,
+  "lost_line_limit": 2,
+  "gap_cross_steps": 17,
+  "search_width": 43.853278168179244,
+  "steering_gain": 14.999969334089574
+}

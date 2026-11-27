@@ -1,0 +1,1112 @@
+{
+  "GA": {
+    "algorithm": "GA",
+    "best_params": {
+      "gap_cost": 3.9999806832780465,
+      "unknown_cost": 14.999998578398657,
+      "dead_end_steps": 14,
+      "lost_line_limit": 2,
+      "gap_cross_steps": 17,
+      "search_width": 43.853278168179244,
+      "steering_gain": 14.999969334089574
+    },
+    "best_score": 77.0832,
+    "history": [
+      {
+        "generation": 0,
+        "best_score": 74.4619,
+        "mean_score": 58.8972,
+        "best_params": {
+          "gap_cost": 4.672055170159904,
+          "unknown_cost": 14.72096631556276,
+          "dead_end_steps": 9,
+          "lost_line_limit": 2,
+          "gap_cross_steps": 15,
+          "search_width": 48.85129003605748,
+          "steering_gain": 10.343682479979542
+        }
+      },
+      {
+        "generation": 1,
+        "best_score": 74.4619,
+        "mean_score": 64.2421,
+        "best_params": {
+          "gap_cost": 4.672055170159904,
+          "unknown_cost": 14.72096631556276,
+          "dead_end_steps": 9,
+          "lost_line_limit": 2,
+          "gap_cross_steps": 15,
+          "search_width": 48.85129003605748,
+          "steering_gain": 10.343682479979542
+        }
+      },
+      {
+        "generation": 2,
+        "best_score": 75.8132,
+        "mean_score": 67.8073,
+        "best_params": {
+          "gap_cost": 4.4416827153279845,
+          "unknown_cost": 14.310535096650105,
+          "dead_end_steps": 17,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 15,
+          "search_width": 63.51543580945787,
+          "steering_gain": 14.86295223270404
+        }
+      },
+      {
+        "generation": 3,
+        "best_score": 76.1969,
+        "mean_score": 71.3948,
+        "best_params": {
+          "gap_cost": 3.71609013816453,
+          "unknown_cost": 14.825591834212414,
+          "dead_end_steps": 18,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 15,
+          "search_width": 33.4644654236316,
+          "steering_gain": 16.114215962500612
+        }
+      },
+      {
+        "generation": 4,
+        "best_score": 76.8116,
+        "mean_score": 71.1547,
+        "best_params": {
+          "gap_cost": 3.9415610279554216,
+          "unknown_cost": 14.855552348064965,
+          "dead_end_steps": 11,
+          "lost_line_limit": 5,
+          "gap_cross_steps": 17,
+          "search_width": 28.421731361103618,
+          "steering_gain": 14.822711984971228
+        }
+      },
+      {
+        "generation": 5,
+        "best_score": 76.8116,
+        "mean_score": 74.4383,
+        "best_params": {
+          "gap_cost": 3.9415610279554216,
+          "unknown_cost": 14.855552348064965,
+          "dead_end_steps": 11,
+          "lost_line_limit": 5,
+          "gap_cross_steps": 17,
+          "search_width": 28.421731361103618,
+          "steering_gain": 14.822711984971228
+        }
+      },
+      {
+        "generation": 6,
+        "best_score": 76.9581,
+        "mean_score": 75.1417,
+        "best_params": {
+          "gap_cost": 4.045868668384158,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 8,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 27.1468184853269,
+          "steering_gain": 14.790750205794703
+        }
+      },
+      {
+        "generation": 7,
+        "best_score": 76.9736,
+        "mean_score": 73.8445,
+        "best_params": {
+          "gap_cost": 4.0252677860137185,
+          "unknown_cost": 14.96886328253705,
+          "dead_end_steps": 11,
+          "lost_line_limit": 6,
+          "gap_cross_steps": 17,
+          "search_width": 27.367642899228876,
+          "steering_gain": 14.852953076580347
+        }
+      },
+      {
+        "generation": 8,
+        "best_score": 76.9736,
+        "mean_score": 74.4979,
+        "best_params": {
+          "gap_cost": 4.0252677860137185,
+          "unknown_cost": 14.96886328253705,
+          "dead_end_steps": 11,
+          "lost_line_limit": 6,
+          "gap_cross_steps": 17,
+          "search_width": 27.367642899228876,
+          "steering_gain": 14.852953076580347
+        }
+      },
+      {
+        "generation": 9,
+        "best_score": 77.045,
+        "mean_score": 75.1356,
+        "best_params": {
+          "gap_cost": 3.9807290949241563,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 18,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 36.5492068218186,
+          "steering_gain": 15.04366382671011
+        }
+      },
+      {
+        "generation": 10,
+        "best_score": 77.045,
+        "mean_score": 75.8941,
+        "best_params": {
+          "gap_cost": 3.9807290949241563,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 18,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 36.5492068218186,
+          "steering_gain": 15.04366382671011
+        }
+      },
+      {
+        "generation": 11,
+        "best_score": 77.045,
+        "mean_score": 75.2562,
+        "best_params": {
+          "gap_cost": 3.9807290949241563,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 18,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 36.5492068218186,
+          "steering_gain": 15.04366382671011
+        }
+      },
+      {
+        "generation": 12,
+        "best_score": 77.0481,
+        "mean_score": 74.2202,
+        "best_params": {
+          "gap_cost": 3.986280737147301,
+          "unknown_cost": 14.988814346948963,
+          "dead_end_steps": 8,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 72.42829395002803,
+          "steering_gain": 14.9784021307656
+        }
+      },
+      {
+        "generation": 13,
+        "best_score": 77.0581,
+        "mean_score": 75.8697,
+        "best_params": {
+          "gap_cost": 3.99427099658306,
+          "unknown_cost": 14.985288040712266,
+          "dead_end_steps": 11,
+          "lost_line_limit": 2,
+          "gap_cross_steps": 17,
+          "search_width": 55.4600215409334,
+          "steering_gain": 15.0108849190953
+        }
+      },
+      {
+        "generation": 14,
+        "best_score": 77.0761,
+        "mean_score": 76.004,
+        "best_params": {
+          "gap_cost": 4.001727133622884,
+          "unknown_cost": 14.995907125219311,
+          "dead_end_steps": 18,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 36.083058587995765,
+          "steering_gain": 14.997054844555434
+        }
+      },
+      {
+        "generation": 15,
+        "best_score": 77.0761,
+        "mean_score": 75.9615,
+        "best_params": {
+          "gap_cost": 4.001727133622884,
+          "unknown_cost": 14.995907125219311,
+          "dead_end_steps": 18,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 36.083058587995765,
+          "steering_gain": 14.997054844555434
+        }
+      },
+      {
+        "generation": 16,
+        "best_score": 77.0775,
+        "mean_score": 76.0436,
+        "best_params": {
+          "gap_cost": 3.997338316497655,
+          "unknown_cost": 14.997645940440263,
+          "dead_end_steps": 11,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 55.01588419905805,
+          "steering_gain": 15.000139507902139
+        }
+      },
+      {
+        "generation": 17,
+        "best_score": 77.0809,
+        "mean_score": 75.5773,
+        "best_params": {
+          "gap_cost": 3.999677456715973,
+          "unknown_cost": 14.9982450592566,
+          "dead_end_steps": 18,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 51.35029915492725,
+          "steering_gain": 14.999511086705693
+        }
+      },
+      {
+        "generation": 18,
+        "best_score": 77.0809,
+        "mean_score": 74.321,
+        "best_params": {
+          "gap_cost": 3.999677456715973,
+          "unknown_cost": 14.9982450592566,
+          "dead_end_steps": 18,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 51.35029915492725,
+          "steering_gain": 14.999511086705693
+        }
+      },
+      {
+        "generation": 19,
+        "best_score": 77.0809,
+        "mean_score": 75.2917,
+        "best_params": {
+          "gap_cost": 3.999677456715973,
+          "unknown_cost": 14.9982450592566,
+          "dead_end_steps": 18,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 51.35029915492725,
+          "steering_gain": 14.999511086705693
+        }
+      },
+      {
+        "generation": 20,
+        "best_score": 77.0817,
+        "mean_score": 75.5096,
+        "best_params": {
+          "gap_cost": 3.99963293895322,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 18,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 27.55020206204585,
+          "steering_gain": 15.003184492460276
+        }
+      },
+      {
+        "generation": 21,
+        "best_score": 77.0826,
+        "mean_score": 72.5003,
+        "best_params": {
+          "gap_cost": 3.9996546391855023,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 46.52678996074482,
+          "steering_gain": 14.999401234679633
+        }
+      },
+      {
+        "generation": 22,
+        "best_score": 77.0826,
+        "mean_score": 75.0443,
+        "best_params": {
+          "gap_cost": 3.9996546391855023,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 46.52678996074482,
+          "steering_gain": 14.999401234679633
+        }
+      },
+      {
+        "generation": 23,
+        "best_score": 77.083,
+        "mean_score": 75.6444,
+        "best_params": {
+          "gap_cost": 3.999987048082587,
+          "unknown_cost": 14.999913411149212,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 38.796020593900856,
+          "steering_gain": 14.999701047441157
+        }
+      },
+      {
+        "generation": 24,
+        "best_score": 77.083,
+        "mean_score": 75.0076,
+        "best_params": {
+          "gap_cost": 3.999987048082587,
+          "unknown_cost": 14.999913411149212,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 38.796020593900856,
+          "steering_gain": 14.999701047441157
+        }
+      },
+      {
+        "generation": 25,
+        "best_score": 77.083,
+        "mean_score": 75.2618,
+        "best_params": {
+          "gap_cost": 3.999987048082587,
+          "unknown_cost": 14.999913411149212,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 38.796020593900856,
+          "steering_gain": 14.999701047441157
+        }
+      },
+      {
+        "generation": 26,
+        "best_score": 77.083,
+        "mean_score": 75.425,
+        "best_params": {
+          "gap_cost": 3.999987048082587,
+          "unknown_cost": 14.999913411149212,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 38.796020593900856,
+          "steering_gain": 14.999701047441157
+        }
+      },
+      {
+        "generation": 27,
+        "best_score": 77.0831,
+        "mean_score": 76.0919,
+        "best_params": {
+          "gap_cost": 3.9999376144726915,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 37.716799546043646,
+          "steering_gain": 14.999780539128224
+        }
+      },
+      {
+        "generation": 28,
+        "best_score": 77.0831,
+        "mean_score": 75.4593,
+        "best_params": {
+          "gap_cost": 3.9999376144726915,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 37.716799546043646,
+          "steering_gain": 14.999780539128224
+        }
+      },
+      {
+        "generation": 29,
+        "best_score": 77.0831,
+        "mean_score": 75.3801,
+        "best_params": {
+          "gap_cost": 3.9999376144726915,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 37.716799546043646,
+          "steering_gain": 14.999780539128224
+        }
+      },
+      {
+        "generation": 30,
+        "best_score": 77.0831,
+        "mean_score": 75.0159,
+        "best_params": {
+          "gap_cost": 3.9999376144726915,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 37.716799546043646,
+          "steering_gain": 14.999780539128224
+        }
+      },
+      {
+        "generation": 31,
+        "best_score": 77.0831,
+        "mean_score": 72.3411,
+        "best_params": {
+          "gap_cost": 3.9999376144726915,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 37.716799546043646,
+          "steering_gain": 14.999780539128224
+        }
+      },
+      {
+        "generation": 32,
+        "best_score": 77.0831,
+        "mean_score": 75.2589,
+        "best_params": {
+          "gap_cost": 3.9999376144726915,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 37.716799546043646,
+          "steering_gain": 14.999780539128224
+        }
+      },
+      {
+        "generation": 33,
+        "best_score": 77.0831,
+        "mean_score": 75.8259,
+        "best_params": {
+          "gap_cost": 3.9999376144726915,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 37.716799546043646,
+          "steering_gain": 14.999780539128224
+        }
+      },
+      {
+        "generation": 34,
+        "best_score": 77.0831,
+        "mean_score": 74.4433,
+        "best_params": {
+          "gap_cost": 3.9999376144726915,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 37.716799546043646,
+          "steering_gain": 14.999780539128224
+        }
+      },
+      {
+        "generation": 35,
+        "best_score": 77.0831,
+        "mean_score": 74.4383,
+        "best_params": {
+          "gap_cost": 3.9999376144726915,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 37.716799546043646,
+          "steering_gain": 14.999780539128224
+        }
+      },
+      {
+        "generation": 36,
+        "best_score": 77.0831,
+        "mean_score": 74.9559,
+        "best_params": {
+          "gap_cost": 3.9999376144726915,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 37.716799546043646,
+          "steering_gain": 14.999780539128224
+        }
+      },
+      {
+        "generation": 37,
+        "best_score": 77.0831,
+        "mean_score": 75.3485,
+        "best_params": {
+          "gap_cost": 3.9999376144726915,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 37.716799546043646,
+          "steering_gain": 14.999780539128224
+        }
+      },
+      {
+        "generation": 38,
+        "best_score": 77.0831,
+        "mean_score": 76.4377,
+        "best_params": {
+          "gap_cost": 3.9999376144726915,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 37.716799546043646,
+          "steering_gain": 14.999780539128224
+        }
+      },
+      {
+        "generation": 39,
+        "best_score": 77.0831,
+        "mean_score": 73.757,
+        "best_params": {
+          "gap_cost": 3.9999376144726915,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 37.716799546043646,
+          "steering_gain": 14.999780539128224
+        }
+      },
+      {
+        "generation": 40,
+        "best_score": 77.0831,
+        "mean_score": 75.181,
+        "best_params": {
+          "gap_cost": 3.9999376144726915,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 37.716799546043646,
+          "steering_gain": 14.999780539128224
+        }
+      },
+      {
+        "generation": 41,
+        "best_score": 77.0831,
+        "mean_score": 75.3339,
+        "best_params": {
+          "gap_cost": 3.9999376144726915,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 37.716799546043646,
+          "steering_gain": 14.999780539128224
+        }
+      },
+      {
+        "generation": 42,
+        "best_score": 77.0831,
+        "mean_score": 75.922,
+        "best_params": {
+          "gap_cost": 3.9999376144726915,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 37.716799546043646,
+          "steering_gain": 14.999780539128224
+        }
+      },
+      {
+        "generation": 43,
+        "best_score": 77.0831,
+        "mean_score": 75.8857,
+        "best_params": {
+          "gap_cost": 3.9999376144726915,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 37.716799546043646,
+          "steering_gain": 14.999780539128224
+        }
+      },
+      {
+        "generation": 44,
+        "best_score": 77.0831,
+        "mean_score": 74.3039,
+        "best_params": {
+          "gap_cost": 3.9999376144726915,
+          "unknown_cost": 15.0,
+          "dead_end_steps": 12,
+          "lost_line_limit": 4,
+          "gap_cross_steps": 17,
+          "search_width": 37.716799546043646,
+          "steering_gain": 14.999780539128224
+        }
+      },
+      {
+        "generation": 45,
+        "best_score": 77.0832,
+        "mean_score": 75.3585,
+        "best_params": {
+          "gap_cost": 3.9999806832780465,
+          "unknown_cost": 14.999998578398657,
+          "dead_end_steps": 14,
+          "lost_line_limit": 2,
+          "gap_cross_steps": 17,
+          "search_width": 43.853278168179244,
+          "steering_gain": 14.999969334089574
+        }
+      },
+      {
+        "generation": 46,
+        "best_score": 77.0832,
+        "mean_score": 75.0593,
+        "best_params": {
+          "gap_cost": 3.9999806832780465,
+          "unknown_cost": 14.999998578398657,
+          "dead_end_steps": 14,
+          "lost_line_limit": 2,
+          "gap_cross_steps": 17,
+          "search_width": 43.853278168179244,
+          "steering_gain": 14.999969334089574
+        }
+      },
+      {
+        "generation": 47,
+        "best_score": 77.0832,
+        "mean_score": 74.1923,
+        "best_params": {
+          "gap_cost": 3.9999806832780465,
+          "unknown_cost": 14.999998578398657,
+          "dead_end_steps": 14,
+          "lost_line_limit": 2,
+          "gap_cross_steps": 17,
+          "search_width": 43.853278168179244,
+          "steering_gain": 14.999969334089574
+        }
+      },
+      {
+        "generation": 48,
+        "best_score": 77.0832,
+        "mean_score": 73.6832,
+        "best_params": {
+          "gap_cost": 3.9999806832780465,
+          "unknown_cost": 14.999998578398657,
+          "dead_end_steps": 14,
+          "lost_line_limit": 2,
+          "gap_cross_steps": 17,
+          "search_width": 43.853278168179244,
+          "steering_gain": 14.999969334089574
+        }
+      },
+      {
+        "generation": 49,
+        "best_score": 77.0832,
+        "mean_score": 75.4715,
+        "best_params": {
+          "gap_cost": 3.9999806832780465,
+          "unknown_cost": 14.999998578398657,
+          "dead_end_steps": 14,
+          "lost_line_limit": 2,
+          "gap_cross_steps": 17,
+          "search_width": 43.853278168179244,
+          "steering_gain": 14.999969334089574
+        }
+      },
+      {
+        "generation": 50,
+        "best_score": 77.0832,
+        "mean_score": 75.3471,
+        "best_params": {
+          "gap_cost": 3.9999806832780465,
+          "unknown_cost": 14.999998578398657,
+          "dead_end_steps": 14,
+          "lost_line_limit": 2,
+          "gap_cross_steps": 17,
+          "search_width": 43.853278168179244,
+          "steering_gain": 14.999969334089574
+        }
+      },
+      {
+        "generation": 51,
+        "best_score": 77.0832,
+        "mean_score": 76.612,
+        "best_params": {
+          "gap_cost": 3.9999806832780465,
+          "unknown_cost": 14.999998578398657,
+          "dead_end_steps": 14,
+          "lost_line_limit": 2,
+          "gap_cross_steps": 17,
+          "search_width": 43.853278168179244,
+          "steering_gain": 14.999969334089574
+        }
+      },
+      {
+        "generation": 52,
+        "best_score": 77.0832,
+        "mean_score": 73.996,
+        "best_params": {
+          "gap_cost": 3.9999806832780465,
+          "unknown_cost": 14.999998578398657,
+          "dead_end_steps": 14,
+          "lost_line_limit": 2,
+          "gap_cross_steps": 17,
+          "search_width": 43.853278168179244,
+          "steering_gain": 14.999969334089574
+        }
+      },
+      {
+        "generation": 53,
+        "best_score": 77.0832,
+        "mean_score": 76.3174,
+        "best_params": {
+          "gap_cost": 3.9999806832780465,
+          "unknown_cost": 14.999998578398657,
+          "dead_end_steps": 14,
+          "lost_line_limit": 2,
+          "gap_cross_steps": 17,
+          "search_width": 43.853278168179244,
+          "steering_gain": 14.999969334089574
+        }
+      },
+      {
+        "generation": 54,
+        "best_score": 77.0832,
+        "mean_score": 73.6663,
+        "best_params": {
+          "gap_cost": 3.9999806832780465,
+          "unknown_cost": 14.999998578398657,
+          "dead_end_steps": 14,
+          "lost_line_limit": 2,
+          "gap_cross_steps": 17,
+          "search_width": 43.853278168179244,
+          "steering_gain": 14.999969334089574
+        }
+      },
+      {
+        "generation": 55,
+        "best_score": 77.0832,
+        "mean_score": 75.9709,
+        "best_params": {
+          "gap_cost": 3.9999806832780465,
+          "unknown_cost": 14.999998578398657,
+          "dead_end_steps": 14,
+          "lost_line_limit": 2,
+          "gap_cross_steps": 17,
+          "search_width": 43.853278168179244,
+          "steering_gain": 14.999969334089574
+        }
+      },
+      {
+        "generation": 56,
+        "best_score": 77.0832,
+        "mean_score": 76.4446,
+        "best_params": {
+          "gap_cost": 3.9999806832780465,
+          "unknown_cost": 14.999998578398657,
+          "dead_end_steps": 14,
+          "lost_line_limit": 2,
+          "gap_cross_steps": 17,
+          "search_width": 43.853278168179244,
+          "steering_gain": 14.999969334089574
+        }
+      },
+      {
+        "generation": 57,
+        "best_score": 77.0832,
+        "mean_score": 76.3007,
+        "best_params": {
+          "gap_cost": 3.9999806832780465,
+          "unknown_cost": 14.999998578398657,
+          "dead_end_steps": 14,
+          "lost_line_limit": 2,
+          "gap_cross_steps": 17,
+          "search_width": 43.853278168179244,
+          "steering_gain": 14.999969334089574
+        }
+      },
+      {
+        "generation": 58,
+        "best_score": 77.0832,
+        "mean_score": 74.9277,
+        "best_params": {
+          "gap_cost": 3.9999806832780465,
+          "unknown_cost": 14.999998578398657,
+          "dead_end_steps": 14,
+          "lost_line_limit": 2,
+          "gap_cross_steps": 17,
+          "search_width": 43.853278168179244,
+          "steering_gain": 14.999969334089574
+        }
+      },
+      {
+        "generation": 59,
+        "best_score": 77.0832,
+        "mean_score": 74.3199,
+        "best_params": {
+          "gap_cost": 3.9999806832780465,
+          "unknown_cost": 14.999998578398657,
+          "dead_end_steps": 14,
+          "lost_line_limit": 2,
+          "gap_cross_steps": 17,
+          "search_width": 43.853278168179244,
+          "steering_gain": 14.999969334089574
+        }
+      }
+    ]
+  },
+  "PSO": {
+    "algorithm": "PSO",
+    "best_params": {
+      "gap_cost": 4.000101816940632,
+      "unknown_cost": 15.0,
+      "dead_end_steps": 11,
+      "lost_line_limit": 3,
+      "gap_cross_steps": 18,
+      "search_width": 83.08707745107684,
+      "steering_gain": 15.000037478243431
+    },
+    "best_score": 77.0831,
+    "history": [
+      {
+        "generation": 0,
+        "best_score": 76.5202
+      },
+      {
+        "generation": 1,
+        "best_score": 77.0398
+      },
+      {
+        "generation": 2,
+        "best_score": 77.0398
+      },
+      {
+        "generation": 3,
+        "best_score": 77.0398
+      },
+      {
+        "generation": 4,
+        "best_score": 77.0398
+      },
+      {
+        "generation": 5,
+        "best_score": 77.0512
+      },
+      {
+        "generation": 6,
+        "best_score": 77.0512
+      },
+      {
+        "generation": 7,
+        "best_score": 77.0512
+      },
+      {
+        "generation": 8,
+        "best_score": 77.0665
+      },
+      {
+        "generation": 9,
+        "best_score": 77.0665
+      },
+      {
+        "generation": 10,
+        "best_score": 77.0665
+      },
+      {
+        "generation": 11,
+        "best_score": 77.0665
+      },
+      {
+        "generation": 12,
+        "best_score": 77.073
+      },
+      {
+        "generation": 13,
+        "best_score": 77.073
+      },
+      {
+        "generation": 14,
+        "best_score": 77.073
+      },
+      {
+        "generation": 15,
+        "best_score": 77.073
+      },
+      {
+        "generation": 16,
+        "best_score": 77.0814
+      },
+      {
+        "generation": 17,
+        "best_score": 77.0814
+      },
+      {
+        "generation": 18,
+        "best_score": 77.0814
+      },
+      {
+        "generation": 19,
+        "best_score": 77.0814
+      },
+      {
+        "generation": 20,
+        "best_score": 77.0814
+      },
+      {
+        "generation": 21,
+        "best_score": 77.0814
+      },
+      {
+        "generation": 22,
+        "best_score": 77.0814
+      },
+      {
+        "generation": 23,
+        "best_score": 77.0814
+      },
+      {
+        "generation": 24,
+        "best_score": 77.0814
+      },
+      {
+        "generation": 25,
+        "best_score": 77.082
+      },
+      {
+        "generation": 26,
+        "best_score": 77.082
+      },
+      {
+        "generation": 27,
+        "best_score": 77.0823
+      },
+      {
+        "generation": 28,
+        "best_score": 77.0823
+      },
+      {
+        "generation": 29,
+        "best_score": 77.0823
+      },
+      {
+        "generation": 30,
+        "best_score": 77.0823
+      },
+      {
+        "generation": 31,
+        "best_score": 77.0823
+      },
+      {
+        "generation": 32,
+        "best_score": 77.0823
+      },
+      {
+        "generation": 33,
+        "best_score": 77.0823
+      },
+      {
+        "generation": 34,
+        "best_score": 77.0823
+      },
+      {
+        "generation": 35,
+        "best_score": 77.0827
+      },
+      {
+        "generation": 36,
+        "best_score": 77.0827
+      },
+      {
+        "generation": 37,
+        "best_score": 77.0827
+      },
+      {
+        "generation": 38,
+        "best_score": 77.0827
+      },
+      {
+        "generation": 39,
+        "best_score": 77.0827
+      },
+      {
+        "generation": 40,
+        "best_score": 77.0827
+      },
+      {
+        "generation": 41,
+        "best_score": 77.0828
+      },
+      {
+        "generation": 42,
+        "best_score": 77.0828
+      },
+      {
+        "generation": 43,
+        "best_score": 77.0828
+      },
+      {
+        "generation": 44,
+        "best_score": 77.0828
+      },
+      {
+        "generation": 45,
+        "best_score": 77.0828
+      },
+      {
+        "generation": 46,
+        "best_score": 77.0828
+      },
+      {
+        "generation": 47,
+        "best_score": 77.0829
+      },
+      {
+        "generation": 48,
+        "best_score": 77.0829
+      },
+      {
+        "generation": 49,
+        "best_score": 77.0829
+      },
+      {
+        "generation": 50,
+        "best_score": 77.0831
+      },
+      {
+        "generation": 51,
+        "best_score": 77.0831
+      },
+      {
+        "generation": 52,
+        "best_score": 77.0831
+      },
+      {
+        "generation": 53,
+        "best_score": 77.0831
+      },
+      {
+        "generation": 54,
+        "best_score": 77.0831
+      },
+      {
+        "generation": 55,
+        "best_score": 77.0831
+      },
+      {
+        "generation": 56,
+        "best_score": 77.0831
+      },
+      {
+        "generation": 57,
+        "best_score": 77.0831
+      },
+      {
+        "generation": 58,
+        "best_score": 77.0831
+      },
+      {
+        "generation": 59,
+        "best_score": 77.0831
+      }
+    ]
+  }
+}
