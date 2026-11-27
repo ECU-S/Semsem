@@ -8,13 +8,10 @@ from typing import Any, Optional
 
 from robot_api import Robot, RobotError
 from sim_robot import SimRobot
+from slam import RobotSLAM, GridConfig                 # CHANGED
 
-STEP_CM = 2.0   # nominal cm per tick; must match mock/firmware, calibrate on the real robot
+STEP_CM = GridConfig().STEP_CM   # CHANGED: single source is slam.GridConfig, never edit here
 LEAD_CM = 6.0   # line array sits this far ahead of the wheel centre
-
-
-def wrap(a: float) -> float:
-    return (a + 180.0) % 360.0 - 180.0
 
 
 def clear(d: Optional[float]) -> float:
@@ -36,29 +33,7 @@ class MoveCommand:
     kind: str = "progress"  # progress | detour | gap  (decides which counter the distance goes to)
 
 
-# ==========================================
-# Dead reckoning: robot only reports steps + yaw, never x/y
-# ==========================================
-class Odometry:
-    def __init__(self) -> None:
-        self.reset_to(0, 0.0)
-
-    def reset_to(self, steps: int, yaw: float) -> None:
-        self.x = self.y = 0.0
-        self.steps, self.yaw = steps, yaw
-
-    def update(self, reply: dict[str, Any]) -> None:
-        steps, yaw = reply["steps"], reply["yaw"]
-        d_steps = steps - self.steps
-        if d_steps > 0:
-            heading = self.yaw + wrap(yaw - self.yaw) / 2   # average heading during the move
-            r = math.radians(heading)
-            self.x += d_steps * STEP_CM * math.cos(r)
-            self.y += d_steps * STEP_CM * math.sin(r)
-        self.steps, self.yaw = steps, yaw
-
-    def pose(self) -> Pose:
-        return Pose(self.x, self.y, self.yaw)
+# CHANGED: Odometry class deleted. RobotSLAM.tracker does same job.
 
 
 # ==========================================
@@ -144,15 +119,25 @@ class MissionConfig:
 
 
 class MissionRunner:
-    def __init__(self, robot: Robot, mapper: StubMap, planner: StubPlanner, config: MissionConfig) -> None:
+    # CHANGED: optional slam arg. Old calls MissionRunner(robot, map, planner, cfg) still work.
+    def __init__(self, robot: Robot, mapper: StubMap, planner: StubPlanner, config: MissionConfig,
+                 slam: Optional[RobotSLAM] = None) -> None:
         self.robot, self.mapper, self.planner, self.cfg = robot, mapper, planner, config
-        self.odo = Odometry()
+        self.slam = slam or RobotSLAM()                  # CHANGED: replaces self.odo
         # three separate distance counters; none of them is ever reduced
         self.progress = 0.0   # distance followed along the line
         self.gap = 0.0        # distance driven blind across gaps / searching
         self.detour = 0.0     # distance driven in obstacle detours
         self.stuck = 0
         self.empty_scans = 0
+
+    # CHANGED: two helpers read pose/steps from slam tracker
+    def _pose(self) -> Pose:
+        p = self.slam.tracker.get_position()
+        return Pose(p["x"], p["y"], p["yaw"])
+
+    def _steps(self) -> int:
+        return self.slam.tracker.last_steps
 
     @staticmethod
     def _ticks(cm: float) -> int:
@@ -216,7 +201,7 @@ class MissionRunner:
 
     def _run(self) -> str:
         reply = self.robot.reset()                       # new origin: steps and yaw to zero
-        self.odo.reset_to(reply["steps"], reply["yaw"])
+        self.slam.reset_from_reply(reply)                # CHANGED: tracker + grid reset, IMU yaw used
         last_reason: Optional[str] = None
 
         for _ in range(self.cfg.max_cycles):
@@ -233,9 +218,9 @@ class MissionRunner:
             line = self.robot.line()
 
             # 2. update map
-            self.odo.update(scan)
-            before = self.odo.pose()
-            before_steps = self.odo.steps
+            self.slam.step(scan, sensors={"front": scan.get("front")})   # CHANGED: was odo.update(scan)
+            before = self._pose()                                        # CHANGED
+            before_steps = self._steps()                                 # CHANGED
             self.mapper.update(scan, line, before)
 
             # 3. plan
@@ -245,12 +230,12 @@ class MissionRunner:
 
             # 4. send move
             reply = self._execute(cmd)
-            self.odo.update(reply)
-            after = self.odo.pose()
+            self.slam.step(reply)                                        # CHANGED: tracker only, no sensors
+            after = self._pose()                                         # CHANGED
             last_reason = reply.get("reason")
 
             # 5. account: each kind of motion has its own counter, none is ever reduced
-            dist = (self.odo.steps - before_steps) * STEP_CM
+            dist = (self._steps() - before_steps) * STEP_CM              # CHANGED
             if cmd.kind == "progress":
                 self.progress += dist
             elif cmd.kind == "gap":
