@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import importlib
 import random
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -178,11 +179,25 @@ def score(
 
     for track in track_list:
         m = evaluate(p, track)
-        s_val = m.get("success", 0.0)
-        successes.append(1.0 if isinstance(s_val, bool) and s_val else (0.0 if isinstance(s_val, bool) else float(s_val)))
-        wrong.append(float(m.get("wrong_branches", 0.0)))
-        recovery.append(float(m.get("line_recovery_failures", 0.0)))
-        collisions.append(float(m.get("collisions", 0.0)))
+        if not isinstance(m, Mapping):
+            raise ValueError("evaluator must return a mapping of normalized metrics")
+
+        def metric(name: str) -> float:
+            value = m.get(name, 0.0)
+            if isinstance(value, bool):
+                value = float(value)
+            try:
+                value = float(value)
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f"evaluator metric '{name}' must be a number in [0, 1]") from exc
+            if not math.isfinite(value) or not 0.0 <= value <= 1.0:
+                raise ValueError(f"evaluator metric '{name}' must be finite and in [0, 1]")
+            return value
+
+        successes.append(metric("success"))
+        wrong.append(metric("wrong_branches"))
+        recovery.append(metric("line_recovery_failures"))
+        collisions.append(metric("collisions"))
 
     n = len(track_list)
     raw = (
@@ -253,6 +268,13 @@ def run_ga(
 ) -> dict[str, Any]:
     if population_size < 4 or generations < 1:
         raise ValueError("population_size must be >= 4 and generations >= 1")
+    if (
+        isinstance(mutation_rate, bool)
+        or not isinstance(mutation_rate, (int, float))
+        or not math.isfinite(float(mutation_rate))
+        or not 0.0 <= mutation_rate <= 1.0
+    ):
+        raise ValueError("mutation_rate must be a finite number between 0 and 1")
     if not (1 <= elite_count < population_size):
         raise ValueError("elite_count must be between 1 and population_size - 1")
 
@@ -306,10 +328,14 @@ def run_ga(
 
 
 def _from_unit_vector(u: list[float]) -> DecisionParams:
+    if len(u) != len(PARAM_NAMES):
+        raise ValueError(f"unit vector must contain exactly {len(PARAM_NAMES)} values")
     d: dict[str, Any] = {}
     for name, coord in zip(PARAM_NAMES, u):
+        if isinstance(coord, bool) or not isinstance(coord, (int, float)) or not math.isfinite(float(coord)):
+            raise ValueError("unit-vector coordinates must be finite numbers")
         lo, hi = PARAM_BOUNDS[name]
-        val = lo + max(0.0, min(1.0, coord)) * (hi - lo)
+        val = lo + max(0.0, min(1.0, float(coord))) * (hi - lo)
         if name in INT_PARAMS:
             val = int(round(val))
             val = max(int(lo), min(int(hi), val))
@@ -329,6 +355,9 @@ def run_pso(
 ) -> dict[str, Any]:
     if particles < 3 or iterations < 1:
         raise ValueError("particles must be >= 3 and iterations >= 1")
+    for name, value in (("inertia", inertia), ("cognitive", cognitive), ("social", social)):
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)) or value < 0:
+            raise ValueError(f"{name} must be a finite non-negative number")
 
     track_list = DEFAULT_TRACKS if tracks is None else list(tracks)
     rng = random.Random(seed)
@@ -389,14 +418,17 @@ def apply_to_planner(params: DecisionParams | Mapping[str, Any], planner: Any) -
 def apply_to_world_map(params: DecisionParams | Mapping[str, Any], world_map: Any) -> Any:
     """Apply tuned gap/unknown costs cleanly to Task-2/Task-3 map objects."""
     p = params if isinstance(params, DecisionParams) else DecisionParams.from_dict(params)
-    orig_is_free = world_map.is_free
-    orig_cost = world_map.cell_cost
+    # Keep the original callbacks so applying Task 4 more than once does not
+    # wrap the already-configured callbacks recursively.
+    orig_is_free = getattr(world_map, "_task4_original_is_free", world_map.is_free)
+    orig_cost = getattr(world_map, "_task4_original_cell_cost", world_map.cell_cost)
+    world_map._task4_original_is_free = orig_is_free
+    world_map._task4_original_cell_cost = orig_cost
     has_allow_unknown = hasattr(world_map, "allow_unknown")
 
     def configured_is_free(cell: Any) -> bool:
         val = world_map.get_cell_value(cell) if hasattr(world_map, "get_cell_value") else None
         if val == -1 and has_allow_unknown and not getattr(world_map, "allow_unknown", False):
-            # Check bounds first if available
             if hasattr(world_map, "in_bounds") and not world_map.in_bounds(cell):
                 return False
             return True
@@ -433,7 +465,9 @@ def plot_convergence(
     pso_result: Mapping[str, Any],
     path: str | Path = "ga_vs_pso.png",
 ) -> str:
-    import matplotlib.pyplot as plt
+    # Load matplotlib dynamically so the optimizer remains usable even when
+    # the optional plotting dependency is not installed.
+    plt = importlib.import_module("matplotlib.pyplot")
 
     ga_curve = [row["best_score"] for row in ga_result["history"]]
     pso_curve = [row["best_score"] for row in pso_result["history"]]
@@ -482,8 +516,8 @@ def main() -> None:
     try:
         plot_convergence(ga, pso, args.plot_out)
         print(f"Saved {args.plot_out}")
-    except ImportError:
-        print("matplotlib is not installed; convergence plot skipped")
+    except (ImportError, ModuleNotFoundError):
+        print("matplotlib is not installed; convergence plot skipped. Install it with: python -m pip install matplotlib")
 
     print(f"Saved {args.best_out} and {args.results_out}")
     print("set_params payload:")
