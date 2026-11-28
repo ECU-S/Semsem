@@ -1,6 +1,8 @@
 import heapq
 from collections import deque
 
+INF = float("inf")
+
 
 def manhattan_distance(a, b):
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
@@ -17,7 +19,7 @@ def _reconstruct_path(came_from, current):
 
 def astar(world_map, start, goal):
     if not world_map.is_free(start) or not world_map.is_free(goal):
-        return [], float("inf"), 0
+        return [], INF, 0
 
     if start == goal:
         return [start], 0, 1
@@ -38,30 +40,29 @@ def astar(world_map, start, goal):
         nodes_explored += 1
 
         if current == goal:
-            path = _reconstruct_path(came_from, current)
-            return path, current_g, nodes_explored
+            return _reconstruct_path(came_from, current), current_g, nodes_explored
 
         for nxt in world_map.neighbors(current):
             if nxt in closed_set:
                 continue
 
             step_cost = world_map.cell_cost(nxt)
-            if step_cost == float("inf"):
+            if step_cost == INF:
                 continue
 
             tentative_g = current_g + step_cost
-            if tentative_g < g_score.get(nxt, float("inf")):
+            if tentative_g < g_score.get(nxt, INF):
                 came_from[nxt] = current
                 g_score[nxt] = tentative_g
                 f_score = tentative_g + manhattan_distance(nxt, goal)
                 heapq.heappush(open_heap, (f_score, tentative_g, nxt))
 
-    return [], float("inf"), nodes_explored
+    return [], INF, nodes_explored
 
 
 def bfs(world_map, start, goal):
     if not world_map.is_free(start) or not world_map.is_free(goal):
-        return [], float("inf"), 0
+        return [], INF, 0
 
     if start == goal:
         return [start], 0, 1
@@ -86,7 +87,7 @@ def bfs(world_map, start, goal):
                 came_from[nxt] = current
                 queue.append(nxt)
 
-    return [], float("inf"), nodes_explored
+    return [], INF, nodes_explored
 
 
 def _iter_cells(world_map):
@@ -102,6 +103,7 @@ def _iter_cells(world_map):
 
 
 def find_dead_ends(world_map, protected_cells=None):
+    """Display/debug only. Do NOT use inside plan(): frontier cells look like dead ends."""
     protected = set(protected_cells or [])
     dead_ends = set()
     for cell in _iter_cells(world_map):
@@ -112,71 +114,69 @@ def find_dead_ends(world_map, protected_cells=None):
     return dead_ends
 
 
+class _BlockedView:
+    """Wraps map, hides blocked cells. Goal never hidden. No monkey-patch."""
+    def __init__(self, world_map, blocked, goal):
+        self.m, self.blocked, self.goal = world_map, blocked, goal
+
+    def is_free(self, c):
+        return (c == self.goal or c not in self.blocked) and self.m.is_free(c)
+
+    def cell_cost(self, c):
+        return self.m.cell_cost(c) if self.is_free(c) else INF
+
+    def neighbors(self, c):
+        return [n for n in self.m.neighbors(c) if self.is_free(n)]
+
+    def goal_cell(self):
+        return self.goal
+
+
 def plan(world_map, start, goal, max_replans=5, blocked_cells=None, backtrack_history=None):
+    """A* from robot cell. Fail -> mark current cell dead, step back along history, retry.
+    history = adjacent cells robot walked, last = current.
+    Returned path always starts at robot's real cell (walk-back cells first)."""
     blocked = set(blocked_cells or [])
     history = list(backtrack_history or [start])
-    replans_used = 0
-    dead_ends_found = set()
-    temp_blocked = set()
-    current_start = start
+    if history[-1] != start:
+        history.append(start)
 
-    orig_is_free = world_map.is_free
-    orig_neighbors = world_map.neighbors
+    dead = set()
+    back = [start]                     # walk-back route, starts at robot's real cell
+    total_explored = 0
+    view = _BlockedView(world_map, blocked, goal)
+    replans = 0
 
-    def is_temp_blocked(cell):
-        return cell in blocked or cell in dead_ends_found or cell in temp_blocked
+    while True:
+        origin = history[-1]
+        view.blocked = blocked | dead
+        path, cost, explored = astar(view, origin, goal)
+        total_explored += explored
 
-    def patched_is_free(cell):
-        if cell != goal and is_temp_blocked(cell):
-            return False
-        return orig_is_free(cell)
+        if path:
+            return {
+                "status": "ok",
+                "path": back + path[1:],
+                "cost": cost,
+                "explored": total_explored,
+                "replans_used": replans,
+                "dead_ends": sorted(dead),
+                "backtrack_stack": history,
+            }
 
-    def patched_neighbors(cell):
-        return [n for n in orig_neighbors(cell) if patched_is_free(n)]
-
-    world_map.is_free = patched_is_free
-    world_map.neighbors = patched_neighbors
-
-    try:
-        while replans_used <= max_replans:
-            path, cost, explored = astar(world_map, current_start, goal)
-
-            if path:
-                return {
-                    "status": "ok",
-                    "path": path,
-                    "cost": cost,
-                    "explored": explored,
-                    "replans_used": replans_used,
-                    "dead_ends": sorted(dead_ends_found),
-                    "backtrack_stack": history,
-                }
-
-            if replans_used == max_replans:
-                break
-
-            replans_used += 1
-            new_dead_ends = find_dead_ends(world_map, protected_cells={start, goal})
-            dead_ends_found.update(new_dead_ends)
-
-            if len(history) > 1:
-                dead_cell = history.pop()
-                temp_blocked.add(dead_cell)
-                current_start = history[-1]
-            else:
-                current_start = start
-                if not new_dead_ends and not blocked:
-                    break
-    finally:
-        world_map.is_free = orig_is_free
-        world_map.neighbors = orig_neighbors
+        dead.add(origin)
+        if len(history) == 1 or replans >= max_replans:
+            break
+        replans += 1
+        history.pop()
+        back.append(history[-1])
 
     return {
         "status": "no_path",
         "path": [],
-        "cost": float("inf"),
-        "explored": 0,
-        "replans_used": replans_used,
-        "dead_ends": sorted(dead_ends_found),
+        "cost": INF,
+        "explored": total_explored,
+        "replans_used": replans,
+        "dead_ends": sorted(dead),
         "backtrack_stack": history,
     }

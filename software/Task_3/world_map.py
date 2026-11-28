@@ -1,4 +1,3 @@
-from world_map import UNKNOWN, FREE, GAP, WALK, OBSTACLE
 UNKNOWN, FREE, GAP, WALK, OBSTACLE = -1, 0, 1, 2, 3
 INF = float("inf")
 COST = {UNKNOWN: 2, FREE: 1, GAP: 4, WALK: 8}   # OBSTACLE not in dict -> INF

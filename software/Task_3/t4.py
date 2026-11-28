@@ -1,8 +1,7 @@
-"""Task 4 (All-in-one): Decision parameters, GA & PSO optimizer, map/planner adapters,
+"""Task 4: Decision parameters, GA & PSO optimizer, map/planner adapters,
 JSON export for `set_params`, convergence plot, and CLI runner.
 
-Note: The default track evaluator is a temporary deterministic surrogate until
-the multi-branch / dead-end track simulator evaluator is connected.
+Note: default evaluator is a temporary surrogate until the real SimRobot evaluator is connected.
 Fitness intentionally excludes speed, duration, or shortest-path distance.
 """
 
@@ -16,6 +15,10 @@ import random
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
+
+from slam import GridConfig
+
+GAP, UNKNOWN = 1, -1   # same as world_map.py
 
 PARAM_BOUNDS: dict[str, tuple[float, float]] = {
     "gap_cost": (3.0, 5.0),
@@ -407,44 +410,28 @@ def run_pso(
 def apply_to_planner(params: DecisionParams | Mapping[str, Any], planner: Any) -> Any:
     p = params if isinstance(params, DecisionParams) else DecisionParams.from_dict(params)
     planner.task4_params = p.to_dict()
-    planner.dead_end_steps = p.dead_end_steps
-    planner.lost_line_limit = p.lost_line_limit
-    planner.gap_cross_steps = p.gap_cross_steps
-    planner.search_width = p.search_width
-    planner.steering_gain = p.steering_gain
+    planner.gap_max_cm = p.gap_cross_steps * GridConfig().STEP_CM   # ticks -> cm
+    planner.search_deg = p.search_width                             # width = sweep degrees
     return planner
 
 
 def apply_to_world_map(params: DecisionParams | Mapping[str, Any], world_map: Any) -> Any:
-    """Apply tuned gap/unknown costs cleanly to Task-2/Task-3 map objects."""
+    """Tuned gap/unknown costs. Safe to call twice. Does not touch is_free."""
     p = params if isinstance(params, DecisionParams) else DecisionParams.from_dict(params)
-    # Keep the original callbacks so applying Task 4 more than once does not
-    # wrap the already-configured callbacks recursively.
-    orig_is_free = getattr(world_map, "_task4_original_is_free", world_map.is_free)
     orig_cost = getattr(world_map, "_task4_original_cell_cost", world_map.cell_cost)
-    world_map._task4_original_is_free = orig_is_free
     world_map._task4_original_cell_cost = orig_cost
-    has_allow_unknown = hasattr(world_map, "allow_unknown")
-
-    def configured_is_free(cell: Any) -> bool:
-        val = world_map.get_cell_value(cell) if hasattr(world_map, "get_cell_value") else None
-        if val == -1 and has_allow_unknown and not getattr(world_map, "allow_unknown", False):
-            if hasattr(world_map, "in_bounds") and not world_map.in_bounds(cell):
-                return False
-            return True
-        return orig_is_free(cell)
 
     def configured_cell_cost(cell: Any) -> float:
-        if not configured_is_free(cell):
-            return float("inf")
-        val = world_map.get_cell_value(cell) if hasattr(world_map, "get_cell_value") else None
-        if val == -1 or (not has_allow_unknown and val == 2):
+        base = orig_cost(cell)
+        if base == float("inf"):
+            return base
+        val = world_map.get_cell_value(cell)
+        if val == UNKNOWN:
             return float(p.unknown_cost)
-        if val == 2 or (not has_allow_unknown and val == 1):
+        if val == GAP:
             return float(p.gap_cost)
-        return orig_cost(cell)
+        return base          # FREE 1, WALK 8 unchanged
 
-    world_map.is_free = configured_is_free
     world_map.cell_cost = configured_cell_cost
     return world_map
 
@@ -465,8 +452,6 @@ def plot_convergence(
     pso_result: Mapping[str, Any],
     path: str | Path = "ga_vs_pso.png",
 ) -> str:
-    # Load matplotlib dynamically so the optimizer remains usable even when
-    # the optional plotting dependency is not installed.
     plt = importlib.import_module("matplotlib.pyplot")
 
     ga_curve = [row["best_score"] for row in ga_result["history"]]
