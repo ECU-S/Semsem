@@ -14,8 +14,8 @@ class Robot(ABC):
       scan   -> "front" (cm, or None = nothing within 200 cm = open space)
       line   -> "line" [0/1 x5, index 0 = leftmost], "on_line" (bool), "pos" (-1..1 or None)
       walk   -> "done" (ticks taken), "reason" ("done" | "blocked")
-      follow -> "done" (ticks taken), "reason" ("done" | "line_lost" | "blocked" | "goal")
-    """
+      follow -> "done" (ticks taken), "reason" ("done" | "junction" | "dead_end" | "goal" | "blocked"),
+                "branches" (only on junction: side branches, ["left"] / ["right"] / both)    """
     @abstractmethod
     def scan(self) -> dict: ...
     @abstractmethod

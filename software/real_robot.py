@@ -7,10 +7,11 @@ class RealRobot(Robot):
     MOVES = {"walk", "follow", "turn"}
 
     def __init__(self, host="127.0.0.1", port=5000, reply_timeout=2.0,
-                 move_timeout=10.0, retry_delay=1.0, min_battery_v=6.4, log=None):
+                 move_timeout=10.0, tick_time=0.4, retry_delay=1.0, min_battery_v=6.4, log=None):
         self.host, self.port = host, port
         self.reply_timeout = reply_timeout     # scan / line / ping / stop / reset
         self.move_timeout = move_timeout       # walk / follow / turn (they take real time)
+        self.tick_time = tick_time             # seconds per tick, measure on real robot
         self.retry_delay = retry_delay         # pause between reconnect attempts
         self.min_battery_v = min_battery_v     # refuse moves below this (2S pack, no BMS)
         self.log = log or MsgLog()
@@ -131,11 +132,14 @@ class RealRobot(Robot):
                 self._fail(e)
             raise
 
+    def _move_timeout(self, n):
+        return n * self.tick_time + 5.0        # 5 s margin for Wi-Fi and the stop
+    
     # ---------- the Robot interface ----------
     def scan(self):          return self._request("scan")
     def line(self):          return self._request("line")
-    def walk(self, steps):   return self._request("walk", timeout=self.move_timeout, n=steps)
-    def follow(self, steps): return self._request("follow", timeout=self.move_timeout, n=steps)
+    def walk(self, steps):   return self._request("walk", timeout=self._move_timeout(steps), n=steps)
+    def follow(self, steps): return self._request("follow", timeout=self._move_timeout(steps), n=steps)
     def turn(self, deg):     return self._request("turn", timeout=self.move_timeout, deg=deg)
     def stop(self):          return self._request("stop")
     def reset(self):         return self._request("reset")

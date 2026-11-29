@@ -1,5 +1,6 @@
 import math
 import json
+OBSTACLE = 3                    # same value as world_map.py
 from dataclasses import dataclass
 
 
@@ -18,6 +19,7 @@ class GridConfig:
     MAX_RANGE_CM: float = 200.0     # >= this or None = no echo = open space
     MAX_FREE_RAY_CM: float = 100.0  # how far a "no echo" ray is trusted as free
     SENSOR_OFFSET_CM: float = 0.0   # ultrasonic ahead of robot centre
+    
 
     def validate(self):
         if self.CELL_SIZE_CM <= 0 or self.STEP_CM <= 0:
@@ -184,7 +186,7 @@ class MapUpdater:
             if kind == "free":
                 reach = min(cfg.MAX_FREE_RAY_CM, cfg.MAX_RANGE_CM)
                 for c in self._ray_cells(ox, oy, ang, reach):
-                    if self.grid.get(c) != 1:
+                    if self.grid.get(c) != OBSTACLE:
                         self.grid[c] = 0
                 continue
 
@@ -196,10 +198,10 @@ class MapUpdater:
                 ahead = self._ray_cells(ox, oy, ang, d + cfg.CELL_SIZE_CM)
                 hit = next((c for c in ahead if c != robot_cell), hit)
             for c in cells:
-                if c != hit and c != robot_cell and self.grid.get(c) != 1:
+                if c != hit and c != robot_cell and self.grid.get(c) != OBSTACLE:
                     self.grid[c] = 0
             if hit != robot_cell:
-                self.grid[hit] = 1
+                self.grid[hit] = OBSTACLE
 
         self.grid[robot_cell] = 0                    # robot stands here = free
         return self.grid
