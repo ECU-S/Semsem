@@ -17,44 +17,43 @@ PROTOCOL v2
   Commands
     ping | status | stop | reset      -> {}      (reset zeroes steps/yaw = new origin)
     scan                              -> {"front": cm|null}
-                                         front-only ultrasonic. null = no echo within 200 cm (open space)
     line                              -> {"line": [0|1 x5], "on_line": bool, "pos": -1..1|null}
-                                         index 0 = leftmost sensor. pos -1 = line under leftmost,
-                                         +1 = under rightmost, null = no sensor sees the line
+                                         index 0 = leftmost sensor
     walk   n (int 1..50)              -> {"done": ticks, "reason": "done"|"blocked"}
-                                         straight drive, heading hold, NO line following
-    follow n (int 1..50)              -> {"done": ticks, "reason": "done"|"line_lost"|"blocked"|"goal"}
-                                         line following runs ON the ESP32 (closed loop, not over Wi-Fi).
-                                         Stops early: line lost, obstacle, goal marker.
-                                         Early stop is NOT an error, the planner needs the reason.
-    turn   deg (-180..180)            -> {}      spin in place using IMU
-    truth                             -> {"x": cm, "y": cm}   MOCK ONLY. Real firmware answers UNKNOWN_CMD.
+    follow n (int 1..50)              -> {"done": ticks, "reason": R, ["branches": [...]]}
+                                         R = done | junction | dead_end | goal | blocked
+                                         junction: stops with array ON the junction (wheels ~6 cm short).
+                                           "branches" = SIDE branches only: ["left"], ["right"] or both.
+                                           Straight is unknowable here: walk 3, then call line().
+                                         dead_end: line vanished, +-25 deg sweep found nothing.
+                                         goal: all 5 sensors black. AMBIGUOUS: a T seen from its stem
+                                           reads the same. Caller treats it as goal only on edge J3->G.
+                                         Early stop is NOT an error.
+                                         After junction/goal stop, calling follow again returns the same
+                                         reason with done 0 until the caller walks forward.
+    turn   deg (-180..180)            -> {}
+    truth                             -> {"x": cm, "y": cm}   MOCK ONLY (absolute floor coords)
 
   walk / follow / turn are refused with LOW_BATTERY when battery_v < 6.4.
   Error codes: BAD_JSON, UNKNOWN_CMD, BAD_ARGS, SENSOR_TIMEOUT, LOW_BATTERY
 """
 import argparse, json, math, random, socket, time
 
+import track
+
 STEP_CM = 2.0                     # nominal distance per tick
 MAX_RANGE = 200                   # ultrasonic max range (cm)
 STOP_DIST = 8                     # walk/follow halt if front obstacle closer than this (cm)
-ROOM = (300, 300)
-START = (20.0, 20.0)
+ROOM = (300, 300)                 # NOTE: real floor is 180x180; fine unless robot leaves the tape
+START = track.START
+GOAL = track.GOAL
+OBSTACLES = []                    # track v2 has no book
 LEAD_CM = 6.0                     # line array sits this far ahead of robot centre
-LINE_LAT = [5.0, 2.5, 0.0, -2.5, -5.0]   # sensor offsets, + = left of heading, index 0 = leftmost
-LINE_HALF = 1.5                   # half width of the tape (cm)
+LINE_LAT = [5.0, 2.5, 0.0, -2.5, -5.0]   # + = left of heading, index 0 = leftmost
+LINE_HALF = track.TAPE_W / 2      # half width of the tape (cm)
 FOLLOW_GAIN = 15.0                # steering deg per tick at |pos| = 1
 LOW_BATTERY_V = 6.4               # 3.2 V per cell
-OBSTACLES = [(135, 14, 147, 26)]  # "book" ON the line: (x1, y1, x2, y2)
-
-# Broken line: three pieces, two gaps (20 cm each). Robot starts on piece 1, facing +x.
-TRACK = [
-    [(10, 20), (90, 20)],
-    [(110, 20), (170, 20), (185, 28), (195, 45), (195, 100)],
-    [(195, 120), (195, 150), (189, 160), (178, 165), (138, 165)],
-]
-GOAL, GOAL_R = (138.0, 165.0), 4.0   # goal marker at the end of the last piece
-SEGMENTS = [(p[i], p[i + 1]) for p in TRACK for i in range(len(p) - 1)]
+SEGMENTS = track.TAPE_SEGMENTS    # includes goal bar
 
 
 class ProtoError(Exception):
@@ -83,10 +82,21 @@ def line_pos(bits):
     return -sum(l for l, b in zip(LINE_LAT, bits) if b) / sum(bits) / max(LINE_LAT) + 0.0
 
 
+def junction_branches(bits):
+    """Side branches only. Needs 3 sensors in a row: tape (3 cm) covers at most 2 at 2.5 cm spacing,
+    so a drifted robot can never fake a branch. Straight is found by line() after walk 3."""
+    br = []
+    if bits[0] and bits[1] and bits[2]:
+        br.append("left")
+    if bits[2] and bits[3] and bits[4]:
+        br.append("right")
+    return br
+
+
 class World:
     def __init__(self, args):
         self.args = args
-        self.obstacles = [] if args.no_book else OBSTACLES
+        self.obstacles = OBSTACLES
         self.batt = args.battery
         self.reset()
 
@@ -127,11 +137,6 @@ class World:
         return [1 if on_tape(self.x + LEAD_CM * fx + lat * lx, self.y + LEAD_CM * fy + lat * ly) else 0
                 for lat in LINE_LAT]
 
-    def at_goal(self):
-        r = math.radians(self.yaw)
-        return math.hypot(self.x + LEAD_CM * math.cos(r) - GOAL[0],
-                          self.y + LEAD_CM * math.sin(r) - GOAL[1]) <= GOAL_R
-
     def scan(self):
         if random.random() < self.args.fail:
             raise ProtoError("SENSOR_TIMEOUT", "ultrasonic did not answer")
@@ -163,22 +168,38 @@ class World:
             done += 1
         return {"done": done, "reason": reason}
 
+    def sweep(self):
+        """Line vanished: look +-25 deg in place. True = found (yaw left pointing at it)."""
+        y0 = self.yaw
+        for d in (25, -25):
+            self.yaw = wrap(y0 + d)
+            if any(self.sensors()):
+                return True
+        self.yaw = y0
+        return False
+
     def follow(self, n):
-        done, reason = 0, "done"
+        done, reason, extra = 0, "done", {}
         for _ in range(n):
             if self.blocked():
                 reason = "blocked"
                 break
             bits = self.sensors()
+            if all(bits):
+                reason = "goal"
+                break
+            br = junction_branches(bits)
+            if br:
+                reason, extra = "junction", {"branches": br}
+                break
             if not any(bits):
-                reason = "line_lost"
+                if self.sweep():
+                    continue
+                reason = "dead_end"
                 break
             self.tick(-line_pos(bits) * FOLLOW_GAIN)    # line on left (pos<0) -> steer left (+)
             done += 1
-            if self.at_goal():
-                reason = "goal"
-                break
-        return {"done": done, "reason": reason}
+        return {"done": done, "reason": reason, **extra}
 
     def turn(self, deg):
         self.yaw = wrap(self.yaw + deg * random.uniform(0.95, 1.05))   # imperfect turns
@@ -250,7 +271,6 @@ def main():
     p.add_argument("--fail", type=float, default=0.0, help="probability a scan times out")
     p.add_argument("--step-time", type=float, default=0.05, help="seconds per simulated tick")
     p.add_argument("--battery", type=float, default=8.2, help="starting pack voltage (try 6.2)")
-    p.add_argument("--no-book", action="store_true", help="remove the obstacle on the line")
     p.add_argument("--seed", type=int, default=None)
     args = p.parse_args()
     random.seed(args.seed)

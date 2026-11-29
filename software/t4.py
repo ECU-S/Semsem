@@ -16,7 +16,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from slam import GridConfig
+from software.Task_1.slam import GridConfig
 
 GAP, UNKNOWN = 1, -1   # same as world_map.py
 

@@ -1,4 +1,4 @@
-from slam import GridConfig
+from software.Task_1.slam import GridConfig
 
 _CFG = GridConfig()
 TICKS_PER_CELL = max(1, round(_CFG.CELL_SIZE_CM / _CFG.STEP_CM))   # 10 cm / 2 cm = 5
