@@ -1,0 +1,51 @@
+{
+  "GA": {
+    "algorithm": "GA",
+    "best_params": {
+      "steering_gain": 15.0,
+      "sweep_deg": 25.0,
+      "arrive_walk": 3
+    },
+    "best_score": 100.0,
+    "history": [
+      {
+        "generation": 0,
+        "best_score": 100.0,
+        "mean_score": 100.0
+      },
+      {
+        "generation": 1,
+        "best_score": 100.0,
+        "mean_score": 100.0
+      },
+      {
+        "generation": 2,
+        "best_score": 100.0,
+        "mean_score": 100.0
+      }
+    ]
+  },
+  "PSO": {
+    "algorithm": "PSO",
+    "best_params": {
+      "steering_gain": 15.0,
+      "sweep_deg": 25.0,
+      "arrive_walk": 3
+    },
+    "best_score": 100.0,
+    "history": [
+      {
+        "generation": 0,
+        "best_score": 100.0
+      },
+      {
+        "generation": 1,
+        "best_score": 100.0
+      },
+      {
+        "generation": 2,
+        "best_score": 100.0
+      }
+    ]
+  }
+}

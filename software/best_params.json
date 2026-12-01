@@ -1,0 +1,5 @@
+{
+  "steering_gain": 15.0,
+  "sweep_deg": 25.0,
+  "arrive_walk": 3
+}

@@ -10,6 +10,7 @@ class SimRobot(Robot):
             random.seed(seed)
         args = SimpleNamespace(fail=fail, step_time=0.0, battery=battery, no_book=not book)
         self.world = mock.World(args)
+        self.battery0 = battery
 
     def _state(self):
         return mock.ok_reply(self.world, {})
@@ -27,5 +28,7 @@ class SimRobot(Robot):
     def follow(self, steps): return self._call("follow", n=steps)
     def turn(self, deg):   return self._call("turn", deg=deg)
     def stop(self):        return self._call("stop")
-    def reset(self):       return self._call("reset")
+    def reset(self):
+        self.world.batt = self.battery0      # sim: fresh pack each episode (real reset can't do this)
+        return self._call("reset")
     def close(self):       pass

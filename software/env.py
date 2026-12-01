@@ -1,12 +1,16 @@
 # env.py -- Task 5 environment. Wraps a Robot (sim / mock / real). Knows nothing about track.py.
+# Also dead-reckons its own map (pos, legs, jpos, goal_pos) for the A* search in search.py.
 import random
 
 import spec
 from spec import Action, Edge
+from slam import GridConfig
 
 NO_BRANCH = -1          # obs value: no branch in that direction
 GOAL_JUNCTION = 3       # goal bar counts only on a forward edge leaving junction #3 (spec.GOAL_EDGE)
 ARRIVE_WALK = spec.WALK_AFTER_JUNCTION
+STEP_CM = GridConfig().STEP_CM
+DIRS = {0: (1, 0), 90: (0, 1), 180: (-1, 0), -180: (-1, 0), -90: (0, -1)}   # exact, no trig noise
 
 
 def _wrap(deg):
@@ -35,7 +39,27 @@ class Env:
                 return "done"
         return reason
 
+    # ---------- own map: dead reckoning, relative to start (0, 0) ----------
+    def _move(self, ticks):
+        dx, dy = DIRS[self.heading]
+        a = self.pos
+        self.pos = (a[0] + ticks * STEP_CM * dx, a[1] + ticks * STEP_CM * dy)
+        if self.recording:
+            self.legs.append((a, self.pos))
+
     # ---------- low level ----------
+    def _confirm_dead_end(self):
+        """Debounce. Real dead end repeats on re-read. False one (junction misread) does not:
+        follow right after a junction stop returns the junction again, done 0."""
+        for _ in range(2):
+            reply = self.robot.follow(1)
+            self.ticks += reply["done"]
+            self._move(reply["done"])
+            reason = self._noisy(reply["reason"])
+            if reason != "dead_end":
+                return reason, reply
+        return "dead_end", reply
+
     def _follow_until_event(self, noisy=True):
         """follow in chunks until the reason is not 'done'. Returns (reason, reply)."""
         for _ in range(20):
@@ -44,7 +68,10 @@ class Env:
             n = min(spec.MAX_FOLLOW_TICKS, spec.MAX_TICKS - self.ticks)
             reply = self.robot.follow(n)
             self.ticks += reply["done"]
+            self._move(reply["done"])
             reason = self._noisy(reply["reason"]) if noisy else reply["reason"]
+            if reason == "dead_end" and noisy:
+                reason, reply = self._confirm_dead_end()
             if reason != "done":
                 return reason, reply
         return "timeout", None
@@ -59,6 +86,7 @@ class Env:
         """Junction we already know (after backtrack / dead-end return). Axle over junction, nothing to learn."""
         self.heading = _snap(reply["yaw"])
         self.robot.walk(ARRIVE_WALK)
+        self.pos = self.jpos[self.jc]              # loop closure: snap back to the recorded junction
 
     def _arrive(self, reply):
         """Forward arrival. Counter +1. New junction -> learn its branches."""
@@ -68,6 +96,8 @@ class Env:
             return
         self.heading = _snap(reply["yaw"])
         self.robot.walk(ARRIVE_WALK)               # axle over junction, always before turning
+        self._move(ARRIVE_WALK)
+        self.jpos[self.jc] = self.pos
         found = {}
         for side in reply.get("branches", ["left", "right"]):    # no list = all-black stop (T from stem)
             found[_wrap(self.heading + (90 if side == "left" else -90))] = Edge.UNKNOWN
@@ -84,6 +114,11 @@ class Env:
         self.ticks = self.decisions = self.jc = 0
         self.edges = {}        # jc -> {abs heading: Edge}, reset every episode (Q-table is not)
         self.back_of = {}      # jc -> abs heading of the edge back to previous junction
+        self.pos = (0.0, 0.0)  # cm, relative to start
+        self.legs = []         # forward legs ((x0,y0),(x1,y1)): the map search.py plans on
+        self.jpos = {}         # jc -> junction position
+        self.goal_pos = None
+        self.recording = True
         reason, reply = self._follow_until_event(noisy=False)
         if reason != "junction":
             raise RuntimeError(f"start edge did not reach J1, got {reason}")
@@ -130,7 +165,9 @@ class Env:
 
         if action == Action.BACKTRACK:             # to previous junction, counter -1
             self._face(self.back_of[self.jc])
+            self.recording = False                 # return leg is not new map
             reason, reply = self._follow_until_event()
+            self.recording = True
             if reason in ("junction", "goal"):     # 'goal' = all-black = T seen from its stem
                 self.jc -= 1
                 self._arrive_known(reply)
@@ -147,17 +184,20 @@ class Env:
         self._face(target)
         reason, reply = self._follow_until_event()
 
-        if reason == "junction" or (reason == "goal" and leaving != GOAL_JUNCTION):
+        if leaving == GOAL_JUNCTION and reason in ("junction", "goal"):
+            self.goal_pos = self.pos
+            return reward + spec.R_GOAL, True, "goal"   # edges out of J3 have no junction: any stop = bar
+        if reason in ("junction", "goal"):              # goal elsewhere = T seen from its stem
             self._arrive(reply)
             return reward, False, "junction"
-        if reason == "goal":                       # real goal: forward edge out of J3 only
-            return reward + spec.R_GOAL, True, "goal"
         if reason == "dead_end":                   # env backtracks itself: turn 180, follow back
             edge[target] = Edge.DEAD
             reward += spec.R_DEAD_END
             self.heading = _snap(reply["yaw"])
             self._face(_wrap(self.heading + 180))
+            self.recording = False
             reason, reply = self._follow_until_event()
+            self.recording = True
             if reason in ("junction", "goal"):
                 self._arrive_known(reply)          # same junction, counter unchanged
                 return reward, False, "dead_end"

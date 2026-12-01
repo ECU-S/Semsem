@@ -52,6 +52,7 @@ LEAD_CM = 6.0                     # line array sits this far ahead of robot cent
 LINE_LAT = [5.0, 2.5, 0.0, -2.5, -5.0]   # + = left of heading, index 0 = leftmost
 LINE_HALF = track.TAPE_W / 2      # half width of the tape (cm)
 FOLLOW_GAIN = 15.0                # steering deg per tick at |pos| = 1
+SWEEP_DEG = 25.0                  # dead-end sweep angle, tuned by t4.py
 LOW_BATTERY_V = 6.4               # 3.2 V per cell
 SEGMENTS = track.TAPE_SEGMENTS    # includes goal bar
 
@@ -171,7 +172,7 @@ class World:
     def sweep(self):
         """Line vanished: look +-25 deg in place. True = found (yaw left pointing at it)."""
         y0 = self.yaw
-        for d in (25, -25):
+        for d in (SWEEP_DEG, -SWEEP_DEG):
             self.yaw = wrap(y0 + d)
             if any(self.sensors()):
                 return True

@@ -18,3 +18,393 @@
 {"t": 1795641992.9742785, "dir": "in", "msg": {"id": 7, "ok": true, "done": 2, "reason": "done", "yaw": -0.8, "steps": 4, "battery_v": 8.19}}
 {"t": 1795641994.9749346, "dir": "out", "msg": {"id": 8, "cmd": "walk", "n": 2}}
 {"t": 1795641995.577573, "dir": "in", "msg": {"id": 8, "ok": true, "done": 2, "reason": "done", "yaw": -0.1, "steps": 6, "battery_v": 8.18}}
+{"t": 1796157157.789137, "dir": "event", "msg": {"what": "connected", "addr": "127.0.0.1:5000"}}
+{"t": 1796157157.7895455, "dir": "out", "msg": {"id": 1, "cmd": "ping"}}
+{"t": 1796157157.7898335, "dir": "in", "msg": {"id": 1, "ok": true, "yaw": 0.2, "steps": 0, "battery_v": 8.2}}
+{"t": 1796157157.7898607, "dir": "event", "msg": {"what": "safe_again"}}
+{"t": 1796157157.8442426, "dir": "out", "msg": {"id": 2, "cmd": "reset"}}
+{"t": 1796157157.8446665, "dir": "in", "msg": {"id": 2, "ok": true, "yaw": 0.4, "steps": 0, "battery_v": 8.2}}
+{"t": 1796157157.8447382, "dir": "out", "msg": {"id": 3, "cmd": "follow", "n": 50}}
+{"t": 1796157157.8528945, "dir": "in", "msg": {"id": 3, "ok": true, "done": 17, "reason": "junction", "branches": ["left"], "yaw": -1.5, "steps": 17, "battery_v": 8.15}}
+{"t": 1796157157.852984, "dir": "out", "msg": {"id": 4, "cmd": "walk", "n": 3}}
+{"t": 1796157157.8544202, "dir": "in", "msg": {"id": 4, "ok": true, "done": 3, "reason": "done", "yaw": -2.6, "steps": 20, "battery_v": 8.14}}
+{"t": 1796157157.8544672, "dir": "out", "msg": {"id": 5, "cmd": "line"}}
+{"t": 1796157157.8546715, "dir": "in", "msg": {"id": 5, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": -2.1, "steps": 20, "battery_v": 8.14}}
+{"t": 1796157157.8548, "dir": "out", "msg": {"id": 6, "cmd": "turn", "deg": 90}}
+{"t": 1796157157.8549616, "dir": "in", "msg": {"id": 6, "ok": true, "yaw": 85.3, "steps": 20, "battery_v": 8.14}}
+{"t": 1796157157.855004, "dir": "out", "msg": {"id": 7, "cmd": "follow", "n": 50}}
+{"t": 1796157157.8631923, "dir": "in", "msg": {"id": 7, "ok": true, "done": 27, "reason": "junction", "branches": ["right"], "yaw": 92.5, "steps": 47, "battery_v": 8.06}}
+{"t": 1796157157.863221, "dir": "out", "msg": {"id": 8, "cmd": "walk", "n": 3}}
+{"t": 1796157157.8638098, "dir": "in", "msg": {"id": 8, "ok": true, "done": 3, "reason": "done", "yaw": 91.6, "steps": 50, "battery_v": 8.05}}
+{"t": 1796157157.8638382, "dir": "out", "msg": {"id": 9, "cmd": "line"}}
+{"t": 1796157157.8639402, "dir": "in", "msg": {"id": 9, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": 91.6, "steps": 50, "battery_v": 8.05}}
+{"t": 1796157157.8640325, "dir": "out", "msg": {"id": 10, "cmd": "turn", "deg": -90}}
+{"t": 1796157157.8640988, "dir": "in", "msg": {"id": 10, "ok": true, "yaw": 2.9, "steps": 50, "battery_v": 8.05}}
+{"t": 1796157157.8641155, "dir": "out", "msg": {"id": 11, "cmd": "follow", "n": 50}}
+{"t": 1796157157.8674135, "dir": "in", "msg": {"id": 11, "ok": true, "done": 18, "reason": "junction", "branches": ["left"], "yaw": -1.0, "steps": 68, "battery_v": 8.0}}
+{"t": 1796157157.8674464, "dir": "out", "msg": {"id": 12, "cmd": "walk", "n": 3}}
+{"t": 1796157157.8680527, "dir": "in", "msg": {"id": 12, "ok": true, "done": 3, "reason": "done", "yaw": 0.7, "steps": 71, "battery_v": 7.99}}
+{"t": 1796157157.868069, "dir": "out", "msg": {"id": 13, "cmd": "line"}}
+{"t": 1796157157.8681533, "dir": "in", "msg": {"id": 13, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": -0.3, "steps": 71, "battery_v": 7.99}}
+{"t": 1796157157.868192, "dir": "out", "msg": {"id": 14, "cmd": "turn", "deg": 90}}
+{"t": 1796157157.8682437, "dir": "in", "msg": {"id": 14, "ok": true, "yaw": 88.8, "steps": 71, "battery_v": 7.99}}
+{"t": 1796157157.8682566, "dir": "out", "msg": {"id": 15, "cmd": "follow", "n": 50}}
+{"t": 1796157157.8730998, "dir": "in", "msg": {"id": 15, "ok": true, "done": 27, "reason": "goal", "yaw": 90.0, "steps": 98, "battery_v": 7.91}}
+{"t": 1796157157.8731282, "dir": "out", "msg": {"id": 16, "cmd": "stop"}}
+{"t": 1796157157.873191, "dir": "in", "msg": {"id": 16, "ok": true, "yaw": 91.1, "steps": 98, "battery_v": 7.91}}
+{"t": 1796157157.8732128, "dir": "event", "msg": {"what": "episode", "mode": "run", "reason": "goal", "reward": 97.0, "ticks": 89, "decisions": 3, "actions": ["LEFT", "RIGHT", "LEFT"]}}
+{"t": 1796157157.8732886, "dir": "out", "msg": {"id": 17, "cmd": "reset"}}
+{"t": 1796157157.8734646, "dir": "in", "msg": {"id": 17, "ok": true, "yaw": 0.0, "steps": 0, "battery_v": 7.91}}
+{"t": 1796157157.8735018, "dir": "out", "msg": {"id": 18, "cmd": "follow", "n": 50}}
+{"t": 1796157157.8765366, "dir": "in", "msg": {"id": 18, "ok": true, "done": 17, "reason": "junction", "branches": ["left"], "yaw": -0.4, "steps": 17, "battery_v": 7.85}}
+{"t": 1796157157.8765655, "dir": "out", "msg": {"id": 19, "cmd": "walk", "n": 3}}
+{"t": 1796157157.8771253, "dir": "in", "msg": {"id": 19, "ok": true, "done": 3, "reason": "done", "yaw": -0.0, "steps": 20, "battery_v": 7.85}}
+{"t": 1796157157.8771517, "dir": "out", "msg": {"id": 20, "cmd": "line"}}
+{"t": 1796157157.8772476, "dir": "in", "msg": {"id": 20, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": -0.4, "steps": 20, "battery_v": 7.85}}
+{"t": 1796157157.8772912, "dir": "out", "msg": {"id": 21, "cmd": "turn", "deg": 90}}
+{"t": 1796157157.877345, "dir": "in", "msg": {"id": 21, "ok": true, "yaw": 88.8, "steps": 20, "battery_v": 7.85}}
+{"t": 1796157157.877359, "dir": "out", "msg": {"id": 22, "cmd": "follow", "n": 50}}
+{"t": 1796157157.8819702, "dir": "in", "msg": {"id": 22, "ok": true, "done": 27, "reason": "junction", "branches": ["right"], "yaw": 88.0, "steps": 47, "battery_v": 7.76}}
+{"t": 1796157157.8819976, "dir": "out", "msg": {"id": 23, "cmd": "walk", "n": 3}}
+{"t": 1796157157.882556, "dir": "in", "msg": {"id": 23, "ok": true, "done": 3, "reason": "done", "yaw": 87.6, "steps": 50, "battery_v": 7.76}}
+{"t": 1796157157.8826003, "dir": "out", "msg": {"id": 24, "cmd": "line"}}
+{"t": 1796157157.8827376, "dir": "in", "msg": {"id": 24, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": 87.5, "steps": 50, "battery_v": 7.76}}
+{"t": 1796157157.8828073, "dir": "out", "msg": {"id": 25, "cmd": "turn", "deg": -90}}
+{"t": 1796157157.8829622, "dir": "in", "msg": {"id": 25, "ok": true, "yaw": 2.1, "steps": 50, "battery_v": 7.76}}
+{"t": 1796157157.8829865, "dir": "out", "msg": {"id": 26, "cmd": "follow", "n": 50}}
+{"t": 1796157157.886483, "dir": "in", "msg": {"id": 26, "ok": true, "done": 17, "reason": "junction", "branches": ["left"], "yaw": -1.0, "steps": 67, "battery_v": 7.7}}
+{"t": 1796157157.8865912, "dir": "out", "msg": {"id": 27, "cmd": "walk", "n": 3}}
+{"t": 1796157157.8872771, "dir": "in", "msg": {"id": 27, "ok": true, "done": 3, "reason": "done", "yaw": 0.0, "steps": 70, "battery_v": 7.7}}
+{"t": 1796157157.8873105, "dir": "out", "msg": {"id": 28, "cmd": "line"}}
+{"t": 1796157157.8874369, "dir": "in", "msg": {"id": 28, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": -0.2, "steps": 70, "battery_v": 7.7}}
+{"t": 1796157157.8874834, "dir": "out", "msg": {"id": 29, "cmd": "turn", "deg": 90}}
+{"t": 1796157157.8875465, "dir": "in", "msg": {"id": 29, "ok": true, "yaw": 91.4, "steps": 70, "battery_v": 7.7}}
+{"t": 1796157157.887562, "dir": "out", "msg": {"id": 30, "cmd": "follow", "n": 50}}
+{"t": 1796157157.8924096, "dir": "in", "msg": {"id": 30, "ok": true, "done": 27, "reason": "goal", "yaw": 88.0, "steps": 97, "battery_v": 7.61}}
+{"t": 1796157157.8924615, "dir": "out", "msg": {"id": 31, "cmd": "stop"}}
+{"t": 1796157157.8925464, "dir": "in", "msg": {"id": 31, "ok": true, "yaw": 87.1, "steps": 97, "battery_v": 7.61}}
+{"t": 1796157157.8925726, "dir": "event", "msg": {"what": "episode", "mode": "run", "reason": "goal", "reward": 97.0, "ticks": 88, "decisions": 3, "actions": ["LEFT", "RIGHT", "LEFT"]}}
+{"t": 1796157157.892637, "dir": "out", "msg": {"id": 32, "cmd": "reset"}}
+{"t": 1796157157.8927565, "dir": "in", "msg": {"id": 32, "ok": true, "yaw": -0.9, "steps": 0, "battery_v": 7.61}}
+{"t": 1796157157.892781, "dir": "out", "msg": {"id": 33, "cmd": "follow", "n": 50}}
+{"t": 1796157157.8957927, "dir": "in", "msg": {"id": 33, "ok": true, "done": 17, "reason": "junction", "branches": ["left"], "yaw": -1.0, "steps": 17, "battery_v": 7.56}}
+{"t": 1796157157.8958075, "dir": "out", "msg": {"id": 34, "cmd": "walk", "n": 3}}
+{"t": 1796157157.896288, "dir": "in", "msg": {"id": 34, "ok": true, "done": 3, "reason": "done", "yaw": -0.8, "steps": 20, "battery_v": 7.55}}
+{"t": 1796157157.8963013, "dir": "out", "msg": {"id": 35, "cmd": "line"}}
+{"t": 1796157157.8963664, "dir": "in", "msg": {"id": 35, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": -1.7, "steps": 20, "battery_v": 7.55}}
+{"t": 1796157157.8963995, "dir": "out", "msg": {"id": 36, "cmd": "turn", "deg": 90}}
+{"t": 1796157157.8964467, "dir": "in", "msg": {"id": 36, "ok": true, "yaw": 86.2, "steps": 20, "battery_v": 7.55}}
+{"t": 1796157157.8964589, "dir": "out", "msg": {"id": 37, "cmd": "follow", "n": 50}}
+{"t": 1796157157.9015396, "dir": "in", "msg": {"id": 37, "ok": true, "done": 28, "reason": "junction", "branches": ["right"], "yaw": 90.5, "steps": 48, "battery_v": 7.47}}
+{"t": 1796157157.901578, "dir": "out", "msg": {"id": 38, "cmd": "walk", "n": 3}}
+{"t": 1796157157.9021578, "dir": "in", "msg": {"id": 38, "ok": true, "done": 3, "reason": "done", "yaw": 89.9, "steps": 51, "battery_v": 7.46}}
+{"t": 1796157157.9021947, "dir": "out", "msg": {"id": 39, "cmd": "line"}}
+{"t": 1796157157.9023697, "dir": "in", "msg": {"id": 39, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": 89.8, "steps": 51, "battery_v": 7.46}}
+{"t": 1796157157.9024403, "dir": "out", "msg": {"id": 40, "cmd": "turn", "deg": -90}}
+{"t": 1796157157.9026155, "dir": "in", "msg": {"id": 40, "ok": true, "yaw": 4.4, "steps": 51, "battery_v": 7.46}}
+{"t": 1796157157.9026473, "dir": "out", "msg": {"id": 41, "cmd": "follow", "n": 50}}
+{"t": 1796157157.906115, "dir": "in", "msg": {"id": 41, "ok": true, "done": 17, "reason": "junction", "branches": ["left"], "yaw": 0.3, "steps": 68, "battery_v": 7.41}}
+{"t": 1796157157.906157, "dir": "out", "msg": {"id": 42, "cmd": "walk", "n": 3}}
+{"t": 1796157157.9067495, "dir": "in", "msg": {"id": 42, "ok": true, "done": 3, "reason": "done", "yaw": 1.0, "steps": 71, "battery_v": 7.4}}
+{"t": 1796157157.9067705, "dir": "out", "msg": {"id": 43, "cmd": "line"}}
+{"t": 1796157157.906891, "dir": "in", "msg": {"id": 43, "ok": true, "line": [0, 0, 1, 1, 0], "on_line": true, "pos": 0.25, "yaw": 0.7, "steps": 71, "battery_v": 7.4}}
+{"t": 1796157157.9069355, "dir": "out", "msg": {"id": 44, "cmd": "turn", "deg": 90}}
+{"t": 1796157157.9069977, "dir": "in", "msg": {"id": 44, "ok": true, "yaw": 92.4, "steps": 71, "battery_v": 7.4}}
+{"t": 1796157157.907012, "dir": "out", "msg": {"id": 45, "cmd": "follow", "n": 50}}
+{"t": 1796157157.9114459, "dir": "in", "msg": {"id": 45, "ok": true, "done": 27, "reason": "goal", "yaw": 90.6, "steps": 98, "battery_v": 7.32}}
+{"t": 1796157157.9114764, "dir": "out", "msg": {"id": 46, "cmd": "stop"}}
+{"t": 1796157157.9115386, "dir": "in", "msg": {"id": 46, "ok": true, "yaw": 89.7, "steps": 98, "battery_v": 7.32}}
+{"t": 1796157157.911561, "dir": "event", "msg": {"what": "episode", "mode": "run", "reason": "goal", "reward": 97.0, "ticks": 89, "decisions": 3, "actions": ["LEFT", "RIGHT", "LEFT"]}}
+{"t": 1796157157.9116187, "dir": "out", "msg": {"id": 47, "cmd": "stop"}}
+{"t": 1796157157.9117131, "dir": "in", "msg": {"id": 47, "ok": true, "yaw": 89.9, "steps": 98, "battery_v": 7.32}}
+{"t": 1796157240.306575, "dir": "event", "msg": {"what": "connected", "addr": "127.0.0.1:5000"}}
+{"t": 1796157240.3066697, "dir": "out", "msg": {"id": 1, "cmd": "ping"}}
+{"t": 1796157240.3069007, "dir": "in", "msg": {"id": 1, "ok": true, "yaw": -0.5, "steps": 0, "battery_v": 8.2}}
+{"t": 1796157240.3069212, "dir": "event", "msg": {"what": "safe_again"}}
+{"t": 1796157240.3831654, "dir": "out", "msg": {"id": 2, "cmd": "reset"}}
+{"t": 1796157240.3835359, "dir": "in", "msg": {"id": 2, "ok": true, "yaw": -0.3, "steps": 0, "battery_v": 8.2}}
+{"t": 1796157240.3836021, "dir": "out", "msg": {"id": 3, "cmd": "follow", "n": 50}}
+{"t": 1796157240.3905005, "dir": "in", "msg": {"id": 3, "ok": true, "done": 17, "reason": "junction", "branches": ["left"], "yaw": 0.6, "steps": 17, "battery_v": 8.15}}
+{"t": 1796157240.3905613, "dir": "out", "msg": {"id": 4, "cmd": "walk", "n": 3}}
+{"t": 1796157240.3917792, "dir": "in", "msg": {"id": 4, "ok": true, "done": 3, "reason": "done", "yaw": 0.2, "steps": 20, "battery_v": 8.14}}
+{"t": 1796157240.391821, "dir": "out", "msg": {"id": 5, "cmd": "line"}}
+{"t": 1796157240.3920267, "dir": "in", "msg": {"id": 5, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": 1.4, "steps": 20, "battery_v": 8.14}}
+{"t": 1796157240.3921437, "dir": "out", "msg": {"id": 6, "cmd": "follow", "n": 50}}
+{"t": 1796157240.3996484, "dir": "in", "msg": {"id": 6, "ok": true, "done": 19, "reason": "dead_end", "yaw": -0.8, "steps": 39, "battery_v": 8.08}}
+{"t": 1796157240.3997056, "dir": "out", "msg": {"id": 7, "cmd": "follow", "n": 1}}
+{"t": 1796157240.4002721, "dir": "in", "msg": {"id": 7, "ok": true, "done": 0, "reason": "dead_end", "yaw": -0.2, "steps": 39, "battery_v": 8.08}}
+{"t": 1796157240.4003227, "dir": "out", "msg": {"id": 8, "cmd": "follow", "n": 1}}
+{"t": 1796157240.4008925, "dir": "in", "msg": {"id": 8, "ok": true, "done": 0, "reason": "dead_end", "yaw": -1.4, "steps": 39, "battery_v": 8.08}}
+{"t": 1796157240.4009488, "dir": "out", "msg": {"id": 9, "cmd": "turn", "deg": -180}}
+{"t": 1796157240.4011369, "dir": "in", "msg": {"id": 9, "ok": true, "yaw": -174.3, "steps": 39, "battery_v": 8.08}}
+{"t": 1796157240.4011853, "dir": "out", "msg": {"id": 10, "cmd": "follow", "n": 50}}
+{"t": 1796157240.4030802, "dir": "in", "msg": {"id": 10, "ok": true, "done": 15, "reason": "junction", "branches": ["right"], "yaw": -180.0, "steps": 54, "battery_v": 8.04}}
+{"t": 1796157240.4031243, "dir": "out", "msg": {"id": 11, "cmd": "walk", "n": 3}}
+{"t": 1796157240.4034445, "dir": "in", "msg": {"id": 11, "ok": true, "done": 3, "reason": "done", "yaw": -179.3, "steps": 57, "battery_v": 8.03}}
+{"t": 1796157240.4035118, "dir": "out", "msg": {"id": 12, "cmd": "turn", "deg": -90}}
+{"t": 1796157240.4036212, "dir": "in", "msg": {"id": 12, "ok": true, "yaw": 91.0, "steps": 57, "battery_v": 8.03}}
+{"t": 1796157240.403666, "dir": "out", "msg": {"id": 13, "cmd": "follow", "n": 50}}
+{"t": 1796157240.409178, "dir": "in", "msg": {"id": 13, "ok": true, "done": 27, "reason": "junction", "branches": ["right"], "yaw": 90.9, "steps": 84, "battery_v": 7.95}}
+{"t": 1796157240.4092362, "dir": "out", "msg": {"id": 14, "cmd": "walk", "n": 3}}
+{"t": 1796157240.4098215, "dir": "in", "msg": {"id": 14, "ok": true, "done": 3, "reason": "done", "yaw": 91.2, "steps": 87, "battery_v": 7.94}}
+{"t": 1796157240.4098475, "dir": "out", "msg": {"id": 15, "cmd": "line"}}
+{"t": 1796157240.4099524, "dir": "in", "msg": {"id": 15, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": 90.5, "steps": 87, "battery_v": 7.94}}
+{"t": 1796157240.4100146, "dir": "out", "msg": {"id": 16, "cmd": "turn", "deg": -90}}
+{"t": 1796157240.410098, "dir": "in", "msg": {"id": 16, "ok": true, "yaw": 0.6, "steps": 87, "battery_v": 7.94}}
+{"t": 1796157240.4101317, "dir": "out", "msg": {"id": 17, "cmd": "follow", "n": 50}}
+{"t": 1796157240.413299, "dir": "in", "msg": {"id": 17, "ok": true, "done": 18, "reason": "junction", "branches": ["left"], "yaw": 1.3, "steps": 105, "battery_v": 7.88}}
+{"t": 1796157240.4133189, "dir": "out", "msg": {"id": 18, "cmd": "walk", "n": 3}}
+{"t": 1796157240.4139204, "dir": "in", "msg": {"id": 18, "ok": true, "done": 3, "reason": "done", "yaw": 0.3, "steps": 108, "battery_v": 7.88}}
+{"t": 1796157240.4139457, "dir": "out", "msg": {"id": 19, "cmd": "line"}}
+{"t": 1796157240.4140522, "dir": "in", "msg": {"id": 19, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": 0.7, "steps": 108, "battery_v": 7.88}}
+{"t": 1796157240.414107, "dir": "out", "msg": {"id": 20, "cmd": "follow", "n": 50}}
+{"t": 1796157240.4175642, "dir": "in", "msg": {"id": 20, "ok": true, "done": 19, "reason": "dead_end", "yaw": -2.7, "steps": 127, "battery_v": 7.82}}
+{"t": 1796157240.4175909, "dir": "out", "msg": {"id": 21, "cmd": "follow", "n": 1}}
+{"t": 1796157240.4178479, "dir": "in", "msg": {"id": 21, "ok": true, "done": 0, "reason": "dead_end", "yaw": -2.3, "steps": 127, "battery_v": 7.82}}
+{"t": 1796157240.4178655, "dir": "out", "msg": {"id": 22, "cmd": "follow", "n": 1}}
+{"t": 1796157240.4181032, "dir": "in", "msg": {"id": 22, "ok": true, "done": 0, "reason": "dead_end", "yaw": -2.8, "steps": 127, "battery_v": 7.82}}
+{"t": 1796157240.4181306, "dir": "out", "msg": {"id": 23, "cmd": "turn", "deg": -180}}
+{"t": 1796157240.418196, "dir": "in", "msg": {"id": 23, "ok": true, "yaw": 171.7, "steps": 127, "battery_v": 7.82}}
+{"t": 1796157240.4182098, "dir": "out", "msg": {"id": 24, "cmd": "follow", "n": 50}}
+{"t": 1796157240.4200027, "dir": "in", "msg": {"id": 24, "ok": true, "done": 15, "reason": "junction", "branches": ["right"], "yaw": -179.5, "steps": 142, "battery_v": 7.77}}
+{"t": 1796157240.4200196, "dir": "out", "msg": {"id": 25, "cmd": "walk", "n": 3}}
+{"t": 1796157240.4203076, "dir": "in", "msg": {"id": 25, "ok": true, "done": 3, "reason": "done", "yaw": -177.6, "steps": 145, "battery_v": 7.76}}
+{"t": 1796157240.4203575, "dir": "out", "msg": {"id": 26, "cmd": "turn", "deg": -90}}
+{"t": 1796157240.4204235, "dir": "in", "msg": {"id": 26, "ok": true, "yaw": 89.2, "steps": 145, "battery_v": 7.76}}
+{"t": 1796157240.420437, "dir": "out", "msg": {"id": 27, "cmd": "follow", "n": 50}}
+{"t": 1796157240.42483, "dir": "in", "msg": {"id": 27, "ok": true, "done": 27, "reason": "goal", "yaw": 87.7, "steps": 172, "battery_v": 7.68}}
+{"t": 1796157240.424845, "dir": "out", "msg": {"id": 28, "cmd": "stop"}}
+{"t": 1796157240.4249008, "dir": "in", "msg": {"id": 28, "ok": true, "yaw": 87.9, "steps": 172, "battery_v": 7.68}}
+{"t": 1796157240.4249227, "dir": "event", "msg": {"what": "episode", "mode": "learn", "reason": "goal", "reward": 75.0, "ticks": 157, "decisions": 5, "actions": ["STRAIGHT", "RIGHT", "RIGHT", "STRAIGHT", "RIGHT"]}}
+{"t": 1796157240.42547, "dir": "out", "msg": {"id": 29, "cmd": "reset"}}
+{"t": 1796157240.4257443, "dir": "in", "msg": {"id": 29, "ok": true, "yaw": -0.2, "steps": 0, "battery_v": 7.68}}
+{"t": 1796157240.4257755, "dir": "out", "msg": {"id": 30, "cmd": "follow", "n": 50}}
+{"t": 1796157240.4289477, "dir": "in", "msg": {"id": 30, "ok": true, "done": 17, "reason": "junction", "branches": ["left"], "yaw": -1.5, "steps": 17, "battery_v": 7.63}}
+{"t": 1796157240.428997, "dir": "out", "msg": {"id": 31, "cmd": "walk", "n": 3}}
+{"t": 1796157240.429666, "dir": "in", "msg": {"id": 31, "ok": true, "done": 3, "reason": "done", "yaw": -1.6, "steps": 20, "battery_v": 7.62}}
+{"t": 1796157240.429695, "dir": "out", "msg": {"id": 32, "cmd": "line"}}
+{"t": 1796157240.4298263, "dir": "in", "msg": {"id": 32, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": -0.7, "steps": 20, "battery_v": 7.62}}
+{"t": 1796157240.4298654, "dir": "out", "msg": {"id": 33, "cmd": "turn", "deg": 90}}
+{"t": 1796157240.429953, "dir": "in", "msg": {"id": 33, "ok": true, "yaw": 87.8, "steps": 20, "battery_v": 7.62}}
+{"t": 1796157240.4299881, "dir": "out", "msg": {"id": 34, "cmd": "follow", "n": 50}}
+{"t": 1796157240.435773, "dir": "in", "msg": {"id": 34, "ok": true, "done": 27, "reason": "junction", "branches": ["right"], "yaw": 93.6, "steps": 47, "battery_v": 7.54}}
+{"t": 1796157240.4358222, "dir": "out", "msg": {"id": 35, "cmd": "walk", "n": 3}}
+{"t": 1796157240.436464, "dir": "in", "msg": {"id": 35, "ok": true, "done": 3, "reason": "done", "yaw": 93.5, "steps": 50, "battery_v": 7.53}}
+{"t": 1796157240.436482, "dir": "out", "msg": {"id": 36, "cmd": "line"}}
+{"t": 1796157240.4365704, "dir": "in", "msg": {"id": 36, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": 93.0, "steps": 50, "battery_v": 7.53}}
+{"t": 1796157240.436617, "dir": "out", "msg": {"id": 37, "cmd": "follow", "n": 50}}
+{"t": 1796157240.4401248, "dir": "in", "msg": {"id": 37, "ok": true, "done": 20, "reason": "dead_end", "yaw": 87.6, "steps": 70, "battery_v": 7.47}}
+{"t": 1796157240.4401531, "dir": "out", "msg": {"id": 38, "cmd": "follow", "n": 1}}
+{"t": 1796157240.4404237, "dir": "in", "msg": {"id": 38, "ok": true, "done": 0, "reason": "dead_end", "yaw": 88.5, "steps": 70, "battery_v": 7.47}}
+{"t": 1796157240.4404533, "dir": "out", "msg": {"id": 39, "cmd": "follow", "n": 1}}
+{"t": 1796157240.4407701, "dir": "in", "msg": {"id": 39, "ok": true, "done": 0, "reason": "dead_end", "yaw": 86.7, "steps": 70, "battery_v": 7.47}}
+{"t": 1796157240.4408207, "dir": "out", "msg": {"id": 40, "cmd": "turn", "deg": -180}}
+{"t": 1796157240.4409611, "dir": "in", "msg": {"id": 40, "ok": true, "yaw": -91.3, "steps": 70, "battery_v": 7.47}}
+{"t": 1796157240.440992, "dir": "out", "msg": {"id": 41, "cmd": "follow", "n": 50}}
+{"t": 1796157240.4427154, "dir": "in", "msg": {"id": 41, "ok": true, "done": 16, "reason": "junction", "branches": ["left"], "yaw": -90.3, "steps": 86, "battery_v": 7.43}}
+{"t": 1796157240.4427462, "dir": "out", "msg": {"id": 42, "cmd": "walk", "n": 3}}
+{"t": 1796157240.4430108, "dir": "in", "msg": {"id": 42, "ok": true, "done": 3, "reason": "done", "yaw": -90.1, "steps": 89, "battery_v": 7.42}}
+{"t": 1796157240.443059, "dir": "out", "msg": {"id": 43, "cmd": "follow", "n": 50}}
+{"t": 1796157240.4448133, "dir": "in", "msg": {"id": 43, "ok": true, "done": 27, "reason": "goal", "yaw": -88.9, "steps": 116, "battery_v": 7.34}}
+{"t": 1796157240.4448361, "dir": "out", "msg": {"id": 44, "cmd": "walk", "n": 3}}
+{"t": 1796157240.4449837, "dir": "in", "msg": {"id": 44, "ok": true, "done": 3, "reason": "done", "yaw": -90.0, "steps": 119, "battery_v": 7.33}}
+{"t": 1796157240.4450228, "dir": "out", "msg": {"id": 45, "cmd": "turn", "deg": 90}}
+{"t": 1796157240.445079, "dir": "in", "msg": {"id": 45, "ok": true, "yaw": 3.0, "steps": 119, "battery_v": 7.33}}
+{"t": 1796157240.445093, "dir": "out", "msg": {"id": 46, "cmd": "follow", "n": 50}}
+{"t": 1796157240.4487233, "dir": "in", "msg": {"id": 46, "ok": true, "done": 19, "reason": "dead_end", "yaw": -1.1, "steps": 138, "battery_v": 7.27}}
+{"t": 1796157240.4487498, "dir": "out", "msg": {"id": 47, "cmd": "follow", "n": 1}}
+{"t": 1796157240.4490678, "dir": "in", "msg": {"id": 47, "ok": true, "done": 0, "reason": "dead_end", "yaw": -0.7, "steps": 138, "battery_v": 7.27}}
+{"t": 1796157240.449083, "dir": "out", "msg": {"id": 48, "cmd": "follow", "n": 1}}
+{"t": 1796157240.4493706, "dir": "in", "msg": {"id": 48, "ok": true, "done": 0, "reason": "dead_end", "yaw": -0.1, "steps": 138, "battery_v": 7.27}}
+{"t": 1796157240.449406, "dir": "out", "msg": {"id": 49, "cmd": "turn", "deg": -180}}
+{"t": 1796157240.4494987, "dir": "in", "msg": {"id": 49, "ok": true, "yaw": 171.6, "steps": 138, "battery_v": 7.27}}
+{"t": 1796157240.4495137, "dir": "out", "msg": {"id": 50, "cmd": "follow", "n": 50}}
+{"t": 1796157240.451028, "dir": "in", "msg": {"id": 50, "ok": true, "done": 16, "reason": "junction", "branches": ["right"], "yaw": 178.9, "steps": 154, "battery_v": 7.22}}
+{"t": 1796157240.45106, "dir": "out", "msg": {"id": 51, "cmd": "walk", "n": 3}}
+{"t": 1796157240.4512792, "dir": "in", "msg": {"id": 51, "ok": true, "done": 3, "reason": "done", "yaw": 179.7, "steps": 157, "battery_v": 7.21}}
+{"t": 1796157240.4513197, "dir": "out", "msg": {"id": 52, "cmd": "turn", "deg": -90}}
+{"t": 1796157240.4513738, "dir": "in", "msg": {"id": 52, "ok": true, "yaw": 91.1, "steps": 157, "battery_v": 7.21}}
+{"t": 1796157240.451388, "dir": "out", "msg": {"id": 53, "cmd": "follow", "n": 50}}
+{"t": 1796157240.4561834, "dir": "in", "msg": {"id": 53, "ok": true, "done": 28, "reason": "junction", "branches": ["right"], "yaw": 87.2, "steps": 185, "battery_v": 7.13}}
+{"t": 1796157240.4561987, "dir": "out", "msg": {"id": 54, "cmd": "walk", "n": 3}}
+{"t": 1796157240.4567351, "dir": "in", "msg": {"id": 54, "ok": true, "done": 3, "reason": "done", "yaw": 87.9, "steps": 188, "battery_v": 7.12}}
+{"t": 1796157240.4567673, "dir": "out", "msg": {"id": 55, "cmd": "turn", "deg": -180}}
+{"t": 1796157240.456815, "dir": "in", "msg": {"id": 55, "ok": true, "yaw": -90.5, "steps": 188, "battery_v": 7.12}}
+{"t": 1796157240.4568279, "dir": "out", "msg": {"id": 56, "cmd": "follow", "n": 50}}
+{"t": 1796157240.4586198, "dir": "in", "msg": {"id": 56, "ok": true, "done": 28, "reason": "goal", "yaw": -92.3, "steps": 216, "battery_v": 7.04}}
+{"t": 1796157240.458642, "dir": "out", "msg": {"id": 57, "cmd": "walk", "n": 3}}
+{"t": 1796157240.4587579, "dir": "in", "msg": {"id": 57, "ok": true, "done": 3, "reason": "done", "yaw": -93.2, "steps": 219, "battery_v": 7.03}}
+{"t": 1796157240.4587924, "dir": "out", "msg": {"id": 58, "cmd": "turn", "deg": 90}}
+{"t": 1796157240.458842, "dir": "in", "msg": {"id": 58, "ok": true, "yaw": -1.6, "steps": 219, "battery_v": 7.03}}
+{"t": 1796157240.4588552, "dir": "out", "msg": {"id": 59, "cmd": "follow", "n": 50}}
+{"t": 1796157240.4623115, "dir": "in", "msg": {"id": 59, "ok": true, "done": 19, "reason": "dead_end", "yaw": 2.5, "steps": 238, "battery_v": 6.97}}
+{"t": 1796157240.4623454, "dir": "out", "msg": {"id": 60, "cmd": "follow", "n": 1}}
+{"t": 1796157240.4626532, "dir": "in", "msg": {"id": 60, "ok": true, "done": 0, "reason": "dead_end", "yaw": 3.1, "steps": 238, "battery_v": 6.97}}
+{"t": 1796157240.462671, "dir": "out", "msg": {"id": 61, "cmd": "follow", "n": 1}}
+{"t": 1796157240.4629364, "dir": "in", "msg": {"id": 61, "ok": true, "done": 0, "reason": "dead_end", "yaw": 2.8, "steps": 238, "battery_v": 6.97}}
+{"t": 1796157240.4629514, "dir": "out", "msg": {"id": 62, "cmd": "turn", "deg": -180}}
+{"t": 1796157240.4630005, "dir": "in", "msg": {"id": 62, "ok": true, "yaw": 175.2, "steps": 238, "battery_v": 6.97}}
+{"t": 1796157240.4630134, "dir": "out", "msg": {"id": 63, "cmd": "follow", "n": 50}}
+{"t": 1796157240.4643905, "dir": "in", "msg": {"id": 63, "ok": true, "done": 16, "reason": "junction", "branches": ["right"], "yaw": 172.6, "steps": 254, "battery_v": 6.92}}
+{"t": 1796157240.4644084, "dir": "out", "msg": {"id": 64, "cmd": "walk", "n": 3}}
+{"t": 1796157240.4646115, "dir": "in", "msg": {"id": 64, "ok": true, "done": 3, "reason": "done", "yaw": 173.0, "steps": 257, "battery_v": 6.91}}
+{"t": 1796157240.4646454, "dir": "out", "msg": {"id": 65, "cmd": "turn", "deg": -90}}
+{"t": 1796157240.4646933, "dir": "in", "msg": {"id": 65, "ok": true, "yaw": 85.6, "steps": 257, "battery_v": 6.91}}
+{"t": 1796157240.464706, "dir": "out", "msg": {"id": 66, "cmd": "follow", "n": 50}}
+{"t": 1796157240.4691958, "dir": "in", "msg": {"id": 66, "ok": true, "done": 26, "reason": "junction", "branches": ["right"], "yaw": 92.5, "steps": 283, "battery_v": 6.83}}
+{"t": 1796157240.4692247, "dir": "out", "msg": {"id": 67, "cmd": "walk", "n": 3}}
+{"t": 1796157240.4697335, "dir": "in", "msg": {"id": 67, "ok": true, "done": 3, "reason": "done", "yaw": 92.0, "steps": 286, "battery_v": 6.83}}
+{"t": 1796157240.4697726, "dir": "out", "msg": {"id": 68, "cmd": "follow", "n": 41}}
+{"t": 1796157240.4732108, "dir": "in", "msg": {"id": 68, "ok": true, "done": 20, "reason": "dead_end", "yaw": 85.3, "steps": 306, "battery_v": 6.77}}
+{"t": 1796157240.4732258, "dir": "out", "msg": {"id": 69, "cmd": "follow", "n": 1}}
+{"t": 1796157240.4734716, "dir": "in", "msg": {"id": 69, "ok": true, "done": 0, "reason": "dead_end", "yaw": 85.5, "steps": 306, "battery_v": 6.77}}
+{"t": 1796157240.473491, "dir": "out", "msg": {"id": 70, "cmd": "follow", "n": 1}}
+{"t": 1796157240.4737542, "dir": "in", "msg": {"id": 70, "ok": true, "done": 0, "reason": "dead_end", "yaw": 86.4, "steps": 306, "battery_v": 6.77}}
+{"t": 1796157240.473775, "dir": "out", "msg": {"id": 71, "cmd": "turn", "deg": -180}}
+{"t": 1796157240.4739354, "dir": "in", "msg": {"id": 71, "ok": true, "yaw": -95.9, "steps": 306, "battery_v": 6.77}}
+{"t": 1796157240.473966, "dir": "out", "msg": {"id": 72, "cmd": "follow", "n": 21}}
+{"t": 1796157240.4756384, "dir": "in", "msg": {"id": 72, "ok": true, "done": 16, "reason": "junction", "branches": ["left"], "yaw": -90.2, "steps": 322, "battery_v": 6.72}}
+{"t": 1796157240.4756606, "dir": "out", "msg": {"id": 73, "cmd": "walk", "n": 3}}
+{"t": 1796157240.4759111, "dir": "in", "msg": {"id": 73, "ok": true, "done": 3, "reason": "done", "yaw": -89.5, "steps": 325, "battery_v": 6.71}}
+{"t": 1796157240.4759538, "dir": "out", "msg": {"id": 74, "cmd": "turn", "deg": 90}}
+{"t": 1796157240.4760227, "dir": "in", "msg": {"id": 74, "ok": true, "yaw": 3.3, "steps": 325, "battery_v": 6.71}}
+{"t": 1796157240.4760365, "dir": "out", "msg": {"id": 75, "cmd": "follow", "n": 5}}
+{"t": 1796157240.476921, "dir": "in", "msg": {"id": 75, "ok": true, "done": 5, "reason": "done", "yaw": 3.0, "steps": 330, "battery_v": 6.69}}
+{"t": 1796157240.4769385, "dir": "out", "msg": {"id": 76, "cmd": "stop"}}
+{"t": 1796157240.476989, "dir": "in", "msg": {"id": 76, "ok": true, "yaw": 2.6, "steps": 330, "battery_v": 6.69}}
+{"t": 1796157240.477013, "dir": "event", "msg": {"what": "episode", "mode": "learn", "reason": "timeout", "reward": -80.0, "ticks": 300, "decisions": 10, "actions": ["LEFT", "STRAIGHT", "BACKTRACK", "LEFT", "RIGHT", "BACKTRACK", "LEFT", "RIGHT", "STRAIGHT", "LEFT"]}}
+{"t": 1796157240.4778004, "dir": "out", "msg": {"id": 77, "cmd": "reset"}}
+{"t": 1796157240.4779167, "dir": "in", "msg": {"id": 77, "ok": true, "yaw": 0.1, "steps": 0, "battery_v": 6.69}}
+{"t": 1796157240.4779525, "dir": "out", "msg": {"id": 78, "cmd": "follow", "n": 50}}
+{"t": 1796157240.4810205, "dir": "in", "msg": {"id": 78, "ok": true, "done": 17, "reason": "junction", "branches": ["left"], "yaw": 0.5, "steps": 17, "battery_v": 6.64}}
+{"t": 1796157240.4810543, "dir": "out", "msg": {"id": 79, "cmd": "walk", "n": 3}}
+{"t": 1796157240.481559, "dir": "in", "msg": {"id": 79, "ok": true, "done": 3, "reason": "done", "yaw": 0.9, "steps": 20, "battery_v": 6.63}}
+{"t": 1796157240.481579, "dir": "out", "msg": {"id": 80, "cmd": "line"}}
+{"t": 1796157240.4816532, "dir": "in", "msg": {"id": 80, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": 1.5, "steps": 20, "battery_v": 6.63}}
+{"t": 1796157240.4816868, "dir": "out", "msg": {"id": 81, "cmd": "turn", "deg": 90}}
+{"t": 1796157240.4817355, "dir": "in", "msg": {"id": 81, "ok": true, "yaw": 87.7, "steps": 20, "battery_v": 6.63}}
+{"t": 1796157240.4817486, "dir": "out", "msg": {"id": 82, "cmd": "follow", "n": 50}}
+{"t": 1796157240.486385, "dir": "in", "msg": {"id": 82, "ok": true, "done": 27, "reason": "junction", "branches": ["right"], "yaw": 91.5, "steps": 47, "battery_v": 6.55}}
+{"t": 1796157240.4864082, "dir": "out", "msg": {"id": 83, "cmd": "walk", "n": 3}}
+{"t": 1796157240.4869165, "dir": "in", "msg": {"id": 83, "ok": true, "done": 3, "reason": "done", "yaw": 90.9, "steps": 50, "battery_v": 6.54}}
+{"t": 1796157240.4869328, "dir": "out", "msg": {"id": 84, "cmd": "line"}}
+{"t": 1796157240.4869998, "dir": "in", "msg": {"id": 84, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": 90.6, "steps": 50, "battery_v": 6.54}}
+{"t": 1796157240.4870346, "dir": "out", "msg": {"id": 85, "cmd": "turn", "deg": -180}}
+{"t": 1796157240.487082, "dir": "in", "msg": {"id": 85, "ok": true, "yaw": -96.8, "steps": 50, "battery_v": 6.54}}
+{"t": 1796157240.4870946, "dir": "out", "msg": {"id": 86, "cmd": "follow", "n": 50}}
+{"t": 1796157240.4887452, "dir": "in", "msg": {"id": 86, "ok": true, "done": 27, "reason": "goal", "yaw": -91.0, "steps": 77, "battery_v": 6.46}}
+{"t": 1796157240.488758, "dir": "out", "msg": {"id": 87, "cmd": "walk", "n": 3}}
+{"t": 1796157240.4888585, "dir": "in", "msg": {"id": 87, "ok": true, "done": 3, "reason": "done", "yaw": -91.2, "steps": 80, "battery_v": 6.45}}
+{"t": 1796157240.4888883, "dir": "out", "msg": {"id": 88, "cmd": "turn", "deg": 90}}
+{"t": 1796157240.4889321, "dir": "in", "msg": {"id": 88, "ok": true, "yaw": -4.3, "steps": 80, "battery_v": 6.45}}
+{"t": 1796157240.4889436, "dir": "out", "msg": {"id": 89, "cmd": "follow", "n": 50}}
+{"t": 1796157240.49227, "dir": "in", "msg": {"id": 89, "ok": true, "done": 19, "reason": "dead_end", "yaw": -0.5, "steps": 99, "battery_v": 6.4}}
+{"t": 1796157240.4922817, "dir": "out", "msg": {"id": 90, "cmd": "follow", "n": 1}}
+{"t": 1796157240.4923306, "dir": "in", "msg": {"id": 90, "ok": false, "error": "LOW_BATTERY", "msg": "battery 6.4 V below 6.4 V"}}
+{"t": 1796157240.4924457, "dir": "out", "msg": {"id": 91, "cmd": "stop"}}
+{"t": 1796157240.4925325, "dir": "in", "msg": {"id": 91, "ok": true, "yaw": -0.6, "steps": 99, "battery_v": 6.4}}
+{"t": 1796157944.3029633, "dir": "event", "msg": {"what": "connected", "addr": "127.0.0.1:5000"}}
+{"t": 1796157944.3031828, "dir": "out", "msg": {"id": 1, "cmd": "ping"}}
+{"t": 1796157944.3038871, "dir": "in", "msg": {"id": 1, "ok": true, "yaw": -0.3, "steps": 0, "battery_v": 8.2}}
+{"t": 1796157944.3039885, "dir": "event", "msg": {"what": "safe_again"}}
+{"t": 1796157944.3892925, "dir": "out", "msg": {"id": 2, "cmd": "reset"}}
+{"t": 1796157944.3905716, "dir": "in", "msg": {"id": 2, "ok": true, "yaw": -0.5, "steps": 0, "battery_v": 8.2}}
+{"t": 1796157944.39082, "dir": "out", "msg": {"id": 3, "cmd": "follow", "n": 50}}
+{"t": 1796157944.4015687, "dir": "in", "msg": {"id": 3, "ok": true, "done": 17, "reason": "junction", "branches": ["left"], "yaw": -0.9, "steps": 17, "battery_v": 8.15}}
+{"t": 1796157944.4016542, "dir": "out", "msg": {"id": 4, "cmd": "walk", "n": 3}}
+{"t": 1796157944.403278, "dir": "in", "msg": {"id": 4, "ok": true, "done": 3, "reason": "done", "yaw": -0.4, "steps": 20, "battery_v": 8.14}}
+{"t": 1796157944.4033802, "dir": "out", "msg": {"id": 5, "cmd": "line"}}
+{"t": 1796157944.4037173, "dir": "in", "msg": {"id": 5, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": 1.0, "steps": 20, "battery_v": 8.14}}
+{"t": 1796157944.403837, "dir": "out", "msg": {"id": 6, "cmd": "follow", "n": 50}}
+{"t": 1796157944.41377, "dir": "in", "msg": {"id": 6, "ok": true, "done": 19, "reason": "dead_end", "yaw": 0.9, "steps": 39, "battery_v": 8.08}}
+{"t": 1796157944.4138978, "dir": "out", "msg": {"id": 7, "cmd": "follow", "n": 1}}
+{"t": 1796157944.4149654, "dir": "in", "msg": {"id": 7, "ok": true, "done": 0, "reason": "dead_end", "yaw": -0.3, "steps": 39, "battery_v": 8.08}}
+{"t": 1796157944.4150438, "dir": "out", "msg": {"id": 8, "cmd": "follow", "n": 1}}
+{"t": 1796157944.4159822, "dir": "in", "msg": {"id": 8, "ok": true, "done": 0, "reason": "dead_end", "yaw": 1.2, "steps": 39, "battery_v": 8.08}}
+{"t": 1796157944.4161115, "dir": "out", "msg": {"id": 9, "cmd": "turn", "deg": -180}}
+{"t": 1796157944.4165785, "dir": "in", "msg": {"id": 9, "ok": true, "yaw": -174.3, "steps": 39, "battery_v": 8.08}}
+{"t": 1796157944.41664, "dir": "out", "msg": {"id": 10, "cmd": "follow", "n": 50}}
+{"t": 1796157944.4211078, "dir": "in", "msg": {"id": 10, "ok": true, "done": 15, "reason": "junction", "branches": ["right"], "yaw": 177.1, "steps": 54, "battery_v": 8.04}}
+{"t": 1796157944.4211721, "dir": "out", "msg": {"id": 11, "cmd": "walk", "n": 3}}
+{"t": 1796157944.4219356, "dir": "in", "msg": {"id": 11, "ok": true, "done": 3, "reason": "done", "yaw": 176.1, "steps": 57, "battery_v": 8.03}}
+{"t": 1796157944.4220657, "dir": "out", "msg": {"id": 12, "cmd": "turn", "deg": -90}}
+{"t": 1796157944.4223082, "dir": "in", "msg": {"id": 12, "ok": true, "yaw": 83.0, "steps": 57, "battery_v": 8.03}}
+{"t": 1796157944.4223979, "dir": "out", "msg": {"id": 13, "cmd": "follow", "n": 50}}
+{"t": 1796157944.435984, "dir": "in", "msg": {"id": 13, "ok": true, "done": 28, "reason": "junction", "branches": ["right"], "yaw": 91.0, "steps": 85, "battery_v": 7.94}}
+{"t": 1796157944.4361286, "dir": "out", "msg": {"id": 14, "cmd": "walk", "n": 3}}
+{"t": 1796157944.4374483, "dir": "in", "msg": {"id": 14, "ok": true, "done": 3, "reason": "done", "yaw": 91.7, "steps": 88, "battery_v": 7.94}}
+{"t": 1796157944.4375198, "dir": "out", "msg": {"id": 15, "cmd": "line"}}
+{"t": 1796157944.437792, "dir": "in", "msg": {"id": 15, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": 91.6, "steps": 88, "battery_v": 7.94}}
+{"t": 1796157944.437951, "dir": "out", "msg": {"id": 16, "cmd": "follow", "n": 50}}
+{"t": 1796157944.449463, "dir": "in", "msg": {"id": 16, "ok": true, "done": 19, "reason": "dead_end", "yaw": 88.4, "steps": 107, "battery_v": 7.88}}
+{"t": 1796157944.4495554, "dir": "out", "msg": {"id": 17, "cmd": "follow", "n": 1}}
+{"t": 1796157944.450413, "dir": "in", "msg": {"id": 17, "ok": true, "done": 0, "reason": "dead_end", "yaw": 89.0, "steps": 107, "battery_v": 7.88}}
+{"t": 1796157944.4504864, "dir": "out", "msg": {"id": 18, "cmd": "follow", "n": 1}}
+{"t": 1796157944.4514456, "dir": "in", "msg": {"id": 18, "ok": true, "done": 0, "reason": "dead_end", "yaw": 89.0, "steps": 107, "battery_v": 7.88}}
+{"t": 1796157944.4516065, "dir": "out", "msg": {"id": 19, "cmd": "turn", "deg": -180}}
+{"t": 1796157944.4519491, "dir": "in", "msg": {"id": 19, "ok": true, "yaw": -99.3, "steps": 107, "battery_v": 7.88}}
+{"t": 1796157944.4519732, "dir": "out", "msg": {"id": 20, "cmd": "follow", "n": 50}}
+{"t": 1796157944.4543076, "dir": "in", "msg": {"id": 20, "ok": true, "done": 15, "reason": "junction", "branches": ["left"], "yaw": -87.2, "steps": 122, "battery_v": 7.83}}
+{"t": 1796157944.45435, "dir": "out", "msg": {"id": 21, "cmd": "walk", "n": 3}}
+{"t": 1796157944.4547033, "dir": "in", "msg": {"id": 21, "ok": true, "done": 3, "reason": "done", "yaw": -88.6, "steps": 125, "battery_v": 7.82}}
+{"t": 1796157944.4547746, "dir": "out", "msg": {"id": 22, "cmd": "turn", "deg": 90}}
+{"t": 1796157944.454952, "dir": "in", "msg": {"id": 22, "ok": true, "yaw": -2.4, "steps": 125, "battery_v": 7.82}}
+{"t": 1796157944.4549708, "dir": "out", "msg": {"id": 23, "cmd": "follow", "n": 50}}
+{"t": 1796157944.4584825, "dir": "in", "msg": {"id": 23, "ok": true, "done": 17, "reason": "junction", "branches": ["left"], "yaw": -1.6, "steps": 142, "battery_v": 7.77}}
+{"t": 1796157944.4585297, "dir": "out", "msg": {"id": 24, "cmd": "walk", "n": 3}}
+{"t": 1796157944.4683678, "dir": "in", "msg": {"id": 24, "ok": true, "done": 3, "reason": "done", "yaw": -1.9, "steps": 145, "battery_v": 7.76}}
+{"t": 1796157944.4684749, "dir": "out", "msg": {"id": 25, "cmd": "line"}}
+{"t": 1796157944.468919, "dir": "in", "msg": {"id": 25, "ok": true, "line": [0, 1, 1, 0, 0], "on_line": true, "pos": -0.25, "yaw": -1.4, "steps": 145, "battery_v": 7.76}}
+{"t": 1796157944.4690807, "dir": "out", "msg": {"id": 26, "cmd": "follow", "n": 50}}
+{"t": 1796157944.4891424, "dir": "in", "msg": {"id": 26, "ok": true, "done": 19, "reason": "dead_end", "yaw": 1.5, "steps": 164, "battery_v": 7.71}}
+{"t": 1796157944.4892619, "dir": "out", "msg": {"id": 27, "cmd": "follow", "n": 1}}
+{"t": 1796157944.4902165, "dir": "in", "msg": {"id": 27, "ok": true, "done": 0, "reason": "dead_end", "yaw": 1.1, "steps": 164, "battery_v": 7.71}}
+{"t": 1796157944.490415, "dir": "out", "msg": {"id": 28, "cmd": "follow", "n": 1}}
+{"t": 1796157944.4915335, "dir": "in", "msg": {"id": 28, "ok": true, "done": 0, "reason": "dead_end", "yaw": 1.3, "steps": 164, "battery_v": 7.71}}
+{"t": 1796157944.4916186, "dir": "out", "msg": {"id": 29, "cmd": "turn", "deg": -180}}
+{"t": 1796157944.4919178, "dir": "in", "msg": {"id": 29, "ok": true, "yaw": -175.3, "steps": 164, "battery_v": 7.71}}
+{"t": 1796157944.491987, "dir": "out", "msg": {"id": 30, "cmd": "follow", "n": 50}}
+{"t": 1796157944.4981916, "dir": "in", "msg": {"id": 30, "ok": true, "done": 15, "reason": "junction", "branches": ["right"], "yaw": 179.5, "steps": 179, "battery_v": 7.66}}
+{"t": 1796157944.4983122, "dir": "out", "msg": {"id": 31, "cmd": "walk", "n": 3}}
+{"t": 1796157944.4993591, "dir": "in", "msg": {"id": 31, "ok": true, "done": 3, "reason": "done", "yaw": 179.4, "steps": 182, "battery_v": 7.65}}
+{"t": 1796157944.499492, "dir": "out", "msg": {"id": 32, "cmd": "turn", "deg": -90}}
+{"t": 1796157944.499786, "dir": "in", "msg": {"id": 32, "ok": true, "yaw": 86.2, "steps": 182, "battery_v": 7.65}}
+{"t": 1796157944.499851, "dir": "out", "msg": {"id": 33, "cmd": "follow", "n": 50}}
+{"t": 1796157944.507095, "dir": "in", "msg": {"id": 33, "ok": true, "done": 28, "reason": "goal", "yaw": 90.7, "steps": 210, "battery_v": 7.57}}
+{"t": 1796157944.5071747, "dir": "out", "msg": {"id": 34, "cmd": "stop"}}
+{"t": 1796157944.507461, "dir": "in", "msg": {"id": 34, "ok": true, "yaw": 90.7, "steps": 210, "battery_v": 7.57}}
+{"t": 1796157944.5075321, "dir": "event", "msg": {"what": "episode", "mode": "astar_explore", "reason": "goal", "reward": 64.0, "ticks": 192, "decisions": 6, "actions": ["STRAIGHT", "RIGHT", "STRAIGHT", "LEFT", "STRAIGHT", "RIGHT"]}}
+{"t": 1796157944.5083492, "dir": "event", "msg": {"what": "astar_plan", "actions": ["LEFT", "RIGHT", "LEFT"], "cost": 19}}
+{"t": 1796157944.508498, "dir": "out", "msg": {"id": 35, "cmd": "reset"}}
+{"t": 1796157944.5088718, "dir": "in", "msg": {"id": 35, "ok": true, "yaw": -0.2, "steps": 0, "battery_v": 7.57}}
+{"t": 1796157944.5089536, "dir": "out", "msg": {"id": 36, "cmd": "follow", "n": 50}}
+{"t": 1796157944.5135179, "dir": "in", "msg": {"id": 36, "ok": true, "done": 17, "reason": "junction", "branches": ["left"], "yaw": 0.5, "steps": 17, "battery_v": 7.52}}
+{"t": 1796157944.5135798, "dir": "out", "msg": {"id": 37, "cmd": "walk", "n": 3}}
+{"t": 1796157944.5142233, "dir": "in", "msg": {"id": 37, "ok": true, "done": 3, "reason": "done", "yaw": 0.6, "steps": 20, "battery_v": 7.51}}
+{"t": 1796157944.5143075, "dir": "out", "msg": {"id": 38, "cmd": "line"}}
+{"t": 1796157944.514475, "dir": "in", "msg": {"id": 38, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": 0.8, "steps": 20, "battery_v": 7.51}}
+{"t": 1796157944.5145133, "dir": "out", "msg": {"id": 39, "cmd": "turn", "deg": 90}}
+{"t": 1796157944.5146477, "dir": "in", "msg": {"id": 39, "ok": true, "yaw": 89.1, "steps": 20, "battery_v": 7.51}}
+{"t": 1796157944.514663, "dir": "out", "msg": {"id": 40, "cmd": "follow", "n": 50}}
+{"t": 1796157944.5212624, "dir": "in", "msg": {"id": 40, "ok": true, "done": 27, "reason": "junction", "branches": ["right"], "yaw": 90.7, "steps": 47, "battery_v": 7.43}}
+{"t": 1796157944.5213618, "dir": "out", "msg": {"id": 41, "cmd": "walk", "n": 3}}
+{"t": 1796157944.522288, "dir": "in", "msg": {"id": 41, "ok": true, "done": 3, "reason": "done", "yaw": 90.3, "steps": 50, "battery_v": 7.42}}
+{"t": 1796157944.5223465, "dir": "out", "msg": {"id": 42, "cmd": "line"}}
+{"t": 1796157944.5224938, "dir": "in", "msg": {"id": 42, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": 91.7, "steps": 50, "battery_v": 7.42}}
+{"t": 1796157944.5225408, "dir": "out", "msg": {"id": 43, "cmd": "turn", "deg": -90}}
+{"t": 1796157944.5227563, "dir": "in", "msg": {"id": 43, "ok": true, "yaw": -1.3, "steps": 50, "battery_v": 7.42}}
+{"t": 1796157944.5228007, "dir": "out", "msg": {"id": 44, "cmd": "follow", "n": 50}}
+{"t": 1796157944.5265703, "dir": "in", "msg": {"id": 44, "ok": true, "done": 17, "reason": "junction", "branches": ["left"], "yaw": 2.0, "steps": 67, "battery_v": 7.37}}
+{"t": 1796157944.5266364, "dir": "out", "msg": {"id": 45, "cmd": "walk", "n": 3}}
+{"t": 1796157944.5273614, "dir": "in", "msg": {"id": 45, "ok": true, "done": 3, "reason": "done", "yaw": 1.4, "steps": 70, "battery_v": 7.36}}
+{"t": 1796157944.5273886, "dir": "out", "msg": {"id": 46, "cmd": "line"}}
+{"t": 1796157944.5275218, "dir": "in", "msg": {"id": 46, "ok": true, "line": [0, 0, 1, 0, 0], "on_line": true, "pos": 0.0, "yaw": 2.4, "steps": 70, "battery_v": 7.36}}
+{"t": 1796157944.5275667, "dir": "out", "msg": {"id": 47, "cmd": "turn", "deg": 90}}
+{"t": 1796157944.527665, "dir": "in", "msg": {"id": 47, "ok": true, "yaw": 89.7, "steps": 70, "battery_v": 7.36}}
+{"t": 1796157944.5276856, "dir": "out", "msg": {"id": 48, "cmd": "follow", "n": 50}}
+{"t": 1796157944.5328472, "dir": "in", "msg": {"id": 48, "ok": true, "done": 27, "reason": "junction", "branches": ["left"], "yaw": 89.0, "steps": 97, "battery_v": 7.28}}
+{"t": 1796157944.5328975, "dir": "out", "msg": {"id": 49, "cmd": "stop"}}
+{"t": 1796157944.532995, "dir": "in", "msg": {"id": 49, "ok": true, "yaw": 88.9, "steps": 97, "battery_v": 7.28}}
+{"t": 1796157944.533027, "dir": "event", "msg": {"what": "episode", "mode": "astar_plan", "reason": "goal", "reward": 97.0, "ticks": 88, "decisions": 3, "actions": ["LEFT", "RIGHT", "LEFT"]}}
+{"t": 1796157944.5331454, "dir": "out", "msg": {"id": 50, "cmd": "stop"}}
+{"t": 1796157944.5332682, "dir": "in", "msg": {"id": 50, "ok": true, "yaw": 89.8, "steps": 97, "battery_v": 7.28}}
